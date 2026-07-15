@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduQuest | Smart Educational Pathways</title>
+    <meta
+      name="description"
+      content="EduQuest helps students in Classes 9–12 discover personalized educational pathways, entrance exams, colleges, and roadmaps."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" role="navigation">
+      <div class="sidebar-brand">EduQuest</div>
+      <ul class="side-menu">
+        <li class="active">Dashboard</li>
+        <li>Organization setup</li>
+        <li>Assets</li>
+        <li>Allocation & Transfer</li>
+        <li>Resource Booking</li>
+        <li>Maintenance</li>
+        <li>Audit</li>
+        <li>Reports</li>
+        <li>Notifications</li>
+      </ul>
+    </aside>
+    <header class="hero">
+      <nav class="nav container">
+        <a class="brand" href="#home">EduQuest</a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#journey">Journey</a>
+          <a href="#analyzer">Try Analyzer</a>
+        </div>
+      </nav>
+
+      <section id="home" class="hero-content container">
+        <div class="hero-copy">
+          <p class="eyebrow">MLOps-powered educational guidance</p>
+          <h1>Discover the right future with personalized educational pathways.</h1>
+          <p class="hero-text">
+            EduQuest AI helps school students explore streams, colleges, entrance exams,
+            scholarships, and roadmaps in one intelligent platform.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#analyzer">Get Started</a>
+            <a class="btn btn-secondary" href="#features">Explore Features</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>9–12</strong>
+              <span>Target students</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Personalized roadmap</span>
+            </div>
+            <div>
+              <strong>AI + MLOps</strong>
+              <span>Continuous improvement</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Sample Recommendation</h3>
+          <div class="recommendation-pill">AI & Data Science — 94%</div>
+          <div class="recommendation-pill">Computer Science Engineering — 91%</div>
+          <div class="recommendation-pill">Biomedical Engineering — 87%</div>
+          <p>Personalized suggestions based on academics, interests, and goals.</p>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="features" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">What the platform offers</p>
+          <h2>Everything a student needs to plan their next step.</h2>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Pathway Recommendation</h3>
+            <p>Suggests streams, degrees, diplomas, and integrated programs tailored to the student.</p>
+          </article>
+          <article class="card">
+            <h3>College Explorer</h3>
+            <p>Lets students search colleges by state, city, fees, rankings, placement and hostel availability.</p>
+          </article>
+          <article class="card">
+            <h3>Roadmap Generator</h3>
+            <p>Builds a full journey from Class 10 to college admission, internships, and career growth.</p>
+          </article>
+          <article class="card">
+            <h3>Scholarship & Skills</h3>
+            <p>Recommends scholarships, certifications, projects, and skill-building opportunities.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="journey" class="section section-alt">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Student journey</p>
+            <h2>A clear path from curiosity to college admission.</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-step">
+              <span>1</span>
+              <h3>Create profile</h3>
+              <p>Share class, board, marks, interests, skills, and location.</p>
+            </div>
+            <div class="timeline-step">
+              <span>2</span>
+              <h3>AI analysis</h3>
+              <p>The system studies the profile and predicts best-fit pathways.</p>
+            </div>
+            <div class="timeline-step">
+              <span>3</span>
+              <h3>Get results</h3>
+              <p>Students receive recommended exams, colleges, scholarships, and roadmaps.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analyzer" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Try the analyzer</p>
+          <h2>See a sample expert recommendation in seconds.</h2>
+        </div>
+
+        <div class="analyzer-grid">
+          <form id="profileForm" class="panel">
+            <div class="field-row">
+              <label>
+                Class
+                <select name="classLevel" required>
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
+                  <option value="11">Class 11</option>
+                  <option value="12">Class 12</option>
+                </select>
+              </label>
+              <label>
+                Board
+                <select name="board">
+                  <option>CBSE</option>
+                  <option>ICSE</option>
+                  <option>State Board</option>
+                  <option>IB</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                State
+                <input name="state" type="text" placeholder="Tamil Nadu" />
+              </label>
+              <label>
+                Marks (%)
+                <input name="marks" type="number" min="0" max="100" placeholder="88" />
+              </label>
+            </div>
+
+            <label>
+              Favourite subjects
+              <input name="subjects" type="text" placeholder="Maths, Physics, Computer Science" />
+            </label>
+
+            <label>
+              Interests
+              <input name="interests" type="text" placeholder="AI, robotics, coding" />
+            </label>
+
+            <label>
+              Skills
+              <input name="skills" type="text" placeholder="Python, communication, teamwork" />
+            </label>
+
+            <label>
+              Preferred location
+              <input name="location" type="text" placeholder="Chennai" />
+            </label>
+
+            <button class="btn btn-primary full-width" type="submit">Analyze My Profile</button>
+          </form>
+
+          <div class="panel results-panel" id="resultsPanel">
+            <h3>Recommended path</h3>
+            <p class="muted">Fill out the form to generate a personalized educational roadmap.</p>
+            <div id="resultsContent" class="result-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <p>EduQuest AI © 2026 · Built for smarter educational choices.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
