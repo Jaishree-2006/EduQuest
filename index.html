@@ -1,213 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EduQuest | Smart Educational Pathways</title>
-    <meta
-      name="description"
-      content="EduQuest helps students in Classes 9–12 discover personalized educational pathways, entrance exams, colleges, and roadmaps."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <aside class="sidebar" role="navigation">
-      <div class="sidebar-brand">EduQuest</div>
-      <ul class="side-menu">
-        <li class="active">Dashboard</li>
-        <li>Organization setup</li>
-        <li>Assets</li>
-        <li>Allocation & Transfer</li>
-        <li>Resource Booking</li>
-        <li>Maintenance</li>
-        <li>Audit</li>
-        <li>Reports</li>
-        <li>Notifications</li>
-      </ul>
-    </aside>
-    <header class="hero">
-      <nav class="nav container">
-        <a class="brand" href="#home">EduQuest</a>
-        <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#journey">Journey</a>
-          <a href="#analyzer">Try Analyzer</a>
-        </div>
-      </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduQuest AI | Your Educational Pathway Advisor</title>
+  <meta name="description" content="EduQuest AI helps school students in Class 9–12 discover the perfect stream, college, and career path using AI-powered recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-      <section id="home" class="hero-content container">
-        <div class="hero-copy">
-          <p class="eyebrow">MLOps-powered educational guidance</p>
-          <h1>Discover the right future with personalized educational pathways.</h1>
-          <p class="hero-text">
-            EduQuest AI helps school students explore streams, colleges, entrance exams,
-            scholarships, and roadmaps in one intelligent platform.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#analyzer">Get Started</a>
-            <a class="btn btn-secondary" href="#features">Explore Features</a>
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SIDEBAR                                           -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <aside id="appSidebar" class="sidebar" style="display:none;">
+    <div class="sidebar-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+      <span>EduQuest AI</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a class="sidebar-link active" data-view="dashboard" id="nav-dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        Dashboard
+      </a></li>
+      <li><a class="sidebar-link" data-view="colleges" id="nav-colleges">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        College Explorer
+      </a></li>
+      <li><a class="sidebar-link" data-view="roadmap" id="nav-roadmap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        My Roadmap
+      </a></li>
+      <li><a class="sidebar-link" data-view="exams" id="nav-exams">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        Entrance Exams
+      </a></li>
+      <li><a class="sidebar-link" data-view="scholarships" id="nav-scholarships">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Scholarships
+      </a></li>
+      <li><a class="sidebar-link" data-view="chat" id="nav-chat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI Assistant
+      </a></li>
+      <li><a class="sidebar-link" data-view="profile" id="nav-profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        My Profile
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarAvatar">S</div>
+        <div class="user-details">
+          <span id="sidebarUserName" class="user-name">Student</span>
+          <span id="sidebarUserClass" class="user-email">Class 10</span>
+        </div>
+        <button id="logoutBtn" class="btn-logout" title="Sign Out">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT                                      -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div id="mainContent" class="main-content-fluid">
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 1. LANDING PAGE                             -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-landing" class="view-section active">
+      <div class="landing-container">
+        <header class="landing-header">
+          <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            <span>EduQuest AI</span>
           </div>
-          <div class="hero-stats">
-            <div>
-              <strong>9–12</strong>
-              <span>Target students</span>
-            </div>
-            <div>
-              <strong>100%</strong>
-              <span>Personalized roadmap</span>
-            </div>
-            <div>
-              <strong>AI + MLOps</strong>
-              <span>Continuous improvement</span>
-            </div>
+          <div class="landing-nav-btns">
+            <button id="landingSignInBtn" class="btn btn-secondary" onclick="showView('auth')">Sign In</button>
+            <button class="btn btn-primary" onclick="showView('auth', true)">Get Started Free</button>
           </div>
-        </div>
+        </header>
 
-        <div class="hero-card">
-          <h3>Sample Recommendation</h3>
-          <div class="recommendation-pill">AI & Data Science — 94%</div>
-          <div class="recommendation-pill">Computer Science Engineering — 91%</div>
-          <div class="recommendation-pill">Biomedical Engineering — 87%</div>
-          <p>Personalized suggestions based on academics, interests, and goals.</p>
-        </div>
-      </section>
-    </header>
-
-    <main>
-      <section id="features" class="section container">
-        <div class="section-heading">
-          <p class="eyebrow">What the platform offers</p>
-          <h2>Everything a student needs to plan their next step.</h2>
-        </div>
-
-        <div class="card-grid">
-          <article class="card">
-            <h3>Pathway Recommendation</h3>
-            <p>Suggests streams, degrees, diplomas, and integrated programs tailored to the student.</p>
-          </article>
-          <article class="card">
-            <h3>College Explorer</h3>
-            <p>Lets students search colleges by state, city, fees, rankings, placement and hostel availability.</p>
-          </article>
-          <article class="card">
-            <h3>Roadmap Generator</h3>
-            <p>Builds a full journey from Class 10 to college admission, internships, and career growth.</p>
-          </article>
-          <article class="card">
-            <h3>Scholarship & Skills</h3>
-            <p>Recommends scholarships, certifications, projects, and skill-building opportunities.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="journey" class="section section-alt">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Student journey</p>
-            <h2>A clear path from curiosity to college admission.</h2>
-          </div>
-
-          <div class="timeline">
-            <div class="timeline-step">
-              <span>1</span>
-              <h3>Create profile</h3>
-              <p>Share class, board, marks, interests, skills, and location.</p>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <span class="badge badge-primary">🎓 For Students in Class 9 – 12</span>
+            <h1>Plan your future before Class 12 ends.</h1>
+            <p>EduQuest AI is your personal education advisor. Tell us your class, interests, and location — we'll show you the right stream, nearby colleges with cutoffs, entrance exams, and a step-by-step roadmap to your dream career.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" onclick="showView('auth', true)">
+                Create Free Account
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="btn btn-ghost" onclick="document.getElementById('features-anchor').scrollIntoView({behavior:'smooth'})">See How It Works</button>
             </div>
-            <div class="timeline-step">
-              <span>2</span>
-              <h3>AI analysis</h3>
-              <p>The system studies the profile and predicts best-fit pathways.</p>
-            </div>
-            <div class="timeline-step">
-              <span>3</span>
-              <h3>Get results</h3>
-              <p>Students receive recommended exams, colleges, scholarships, and roadmaps.</p>
+            <div class="hero-stats">
+              <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Colleges in DB</span></div>
+              <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Cities Covered</span></div>
+              <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free for Students</span></div>
             </div>
           </div>
+          <div class="hero-right">
+            <div class="glass-card prediction-demo">
+              <div class="demo-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <h3>Live Recommendations</h3>
+              </div>
+              <div class="demo-student-badge">📚 Class 10 Student · Chennai</div>
+              <div class="demo-item">
+                <span>🖥️ Computer Science (PCM Stream)</span>
+                <span class="badge badge-success">94% Match</span>
+              </div>
+              <div class="demo-item">
+                <span>🏫 Anna University – Cutoff 93%</span>
+                <span class="badge badge-warning">Near You</span>
+              </div>
+              <div class="demo-item">
+                <span>📝 JEE Main · TNEA</span>
+                <span class="badge badge-info">Recommended</span>
+              </div>
+              <div class="demo-item">
+                <span>💰 Govt Scholarship Available</span>
+                <span class="badge badge-success">Eligible</span>
+              </div>
+              <p class="demo-note">*Personalised to your profile after sign-up</p>
+            </div>
+          </div>
         </div>
-      </section>
 
-      <section id="analyzer" class="section container">
-        <div class="section-heading">
-          <p class="eyebrow">Try the analyzer</p>
-          <h2>See a sample expert recommendation in seconds.</h2>
+        <section id="features-anchor" class="landing-features">
+          <div class="section-label">How It Works</div>
+          <h2>Everything a school student needs, in one place</h2>
+          <div class="features-grid">
+            <div class="glass-card feature-card">
+              <div class="feature-icon">🏫</div>
+              <h3>Nearby College Finder</h3>
+              <p>Enter your city and get real colleges with actual cutoff %, fees, and exam requirements sorted by proximity to you.</p>
+            </div>
+            <div class="glass-card feature-card">
+              <div class="feature-icon">🗺️</div>
+              <h3>Step-by-Step Roadmap</h3>
+              <p>From Class 9 to college admission — a personalised plan showing what to study, when to take which exam, and what skills to build.</p>
+            </div>
+            <div class="glass-card feature-card">
+              <div class="feature-icon">🤖</div>
+              <h3>AI Chatbot 24/7</h3>
+              <p>Ask anything — stream selection, cutoff marks, scholarship eligibility, or how to prepare for JEE/NEET. Get instant guidance.</p>
+            </div>
+            <div class="glass-card feature-card">
+              <div class="feature-icon">📝</div>
+              <h3>Exam Calendar</h3>
+              <p>Know exactly when JEE, NEET, BITSAT, VITEEE, CUET and state CETs happen so you never miss a deadline.</p>
+            </div>
+            <div class="glass-card feature-card">
+              <div class="feature-icon">💰</div>
+              <h3>Scholarship Finder</h3>
+              <p>Discover government and private scholarships you qualify for based on your category, marks, and family income.</p>
+            </div>
+            <div class="glass-card feature-card">
+              <div class="feature-icon">🎯</div>
+              <h3>ML-Powered Match</h3>
+              <p>Our machine learning model analyses your profile to predict which stream and career path fits you best with confidence scores.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="landing-footer">
+          <p>© 2025 EduQuest AI · Built for Indian School Students (Class 9–12) · 100% Free</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 2. AUTH (SIGN IN / SIGN UP)                 -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-auth" class="view-section">
+      <div class="auth-wrapper">
+        <div class="auth-bg-art">
+          <div class="auth-art-circle c1"></div>
+          <div class="auth-art-circle c2"></div>
+          <div class="auth-art-circle c3"></div>
         </div>
+        <div class="glass-card auth-card">
+          <button class="auth-back-btn" onclick="showView('landing')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <div class="auth-header">
+            <div class="auth-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <h2 id="authTitle">Welcome Back!</h2>
+            <p id="authSubtitle">Sign in to your student workspace</p>
+          </div>
 
-        <div class="analyzer-grid">
-          <form id="profileForm" class="panel">
-            <div class="field-row">
-              <label>
-                Class
-                <select name="classLevel" required>
+          <div id="authError" class="auth-error" style="display:none;"></div>
+          <div id="authSuccess" class="auth-success" style="display:none;"></div>
+
+          <!-- SIGN IN FORM -->
+          <form id="loginForm" class="auth-form">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="loginEmail" class="form-input" placeholder="you@school.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required />
+              </div>
+            </div>
+            <button type="submit" id="loginBtn" class="btn btn-primary w-full mt-4">
+              <span id="loginBtnText">Sign In</span>
+              <span id="loginBtnLoader" class="btn-loader" style="display:none;">⟳</span>
+            </button>
+          </form>
+
+          <!-- SIGN UP FORM -->
+          <form id="signupForm" class="auth-form" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input type="text" id="signupName" class="form-input" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Current Class *</label>
+                <select id="signupClass" class="form-input" required>
+                  <option value="">Select Class</option>
                   <option value="9">Class 9</option>
                   <option value="10">Class 10</option>
                   <option value="11">Class 11</option>
                   <option value="12">Class 12</option>
                 </select>
-              </label>
-              <label>
-                Board
-                <select name="board">
-                  <option>CBSE</option>
-                  <option>ICSE</option>
-                  <option>State Board</option>
-                  <option>IB</option>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" id="signupEmail" class="form-input" placeholder="you@school.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">School Name</label>
+              <input type="text" id="signupSchool" class="form-input" placeholder="e.g. Delhi Public School, Chennai" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your City</label>
+                <input type="text" id="signupCity" class="form-input" placeholder="e.g. Chennai" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">State</label>
+                <select id="signupState" class="form-input">
+                  <option value="">Select State</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Chandigarh">Chandigarh</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Haryana">Haryana</option>
+                  <option value="Other">Other</option>
                 </select>
-              </label>
+              </div>
             </div>
-
-            <div class="field-row">
-              <label>
-                State
-                <input name="state" type="text" placeholder="Tamil Nadu" />
-              </label>
-              <label>
-                Marks (%)
-                <input name="marks" type="number" min="0" max="100" placeholder="88" />
-              </label>
+            <div class="form-group">
+              <label class="form-label">Password *</label>
+              <input type="password" id="signupPassword" class="form-input" placeholder="At least 6 characters" required minlength="6" />
             </div>
-
-            <label>
-              Favourite subjects
-              <input name="subjects" type="text" placeholder="Maths, Physics, Computer Science" />
-            </label>
-
-            <label>
-              Interests
-              <input name="interests" type="text" placeholder="AI, robotics, coding" />
-            </label>
-
-            <label>
-              Skills
-              <input name="skills" type="text" placeholder="Python, communication, teamwork" />
-            </label>
-
-            <label>
-              Preferred location
-              <input name="location" type="text" placeholder="Chennai" />
-            </label>
-
-            <button class="btn btn-primary full-width" type="submit">Analyze My Profile</button>
+            <button type="submit" id="signupBtn" class="btn btn-primary w-full mt-4">
+              <span id="signupBtnText">Create My Account</span>
+              <span id="signupBtnLoader" class="btn-loader" style="display:none;">⟳</span>
+            </button>
           </form>
 
-          <div class="panel results-panel" id="resultsPanel">
-            <h3>Recommended path</h3>
-            <p class="muted">Fill out the form to generate a personalized educational roadmap.</p>
-            <div id="resultsContent" class="result-list"></div>
+          <div class="auth-toggle">
+            <p id="authToggleText">Don't have an account?</p>
+            <button id="authToggleBtn" class="btn-text" onclick="toggleAuthMode()">Sign Up Free →</button>
           </div>
         </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-content">
-        <p>EduQuest AI © 2026 · Built for smarter educational choices.</p>
       </div>
-    </footer>
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 3. STUDENT PROFILE WIZARD                   -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-profile" class="view-section">
+      <div class="content-area">
+        <div class="page-header">
+          <h2>📋 Complete Your Student Profile</h2>
+          <p>Help EduQuest AI understand you better — get personalised college matches and roadmap in seconds.</p>
+        </div>
+        <div class="glass-card profile-form-card">
+          <form id="profileForm">
+            <div class="form-section">
+              <h3 class="form-section-title">🏫 Academic Details</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Current Class</label>
+                  <select id="pClassLevel" class="form-input">
+                    <option value="9">Class 9</option>
+                    <option value="10" selected>Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Board</label>
+                  <select id="pBoard" class="form-input">
+                    <option value="CBSE">CBSE</option>
+                    <option value="ICSE">ICSE</option>
+                    <option value="State Board">State Board</option>
+                    <option value="IB">IB</option>
+                    <option value="NIOS">NIOS</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Current Average Marks (%)</label>
+                  <input type="number" id="pMarks" class="form-input" placeholder="e.g. 85" min="0" max="100" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Favourite Subjects (comma separated)</label>
+                <input type="text" id="pSubjects" class="form-input" placeholder="e.g. Maths, Physics, Computer Science" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">🎯 Interests & Goals</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Interests</label>
+                  <input type="text" id="pInterests" class="form-input" placeholder="e.g. coding, robotics, AI, music" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Skills</label>
+                  <input type="text" id="pSkills" class="form-input" placeholder="e.g. Python, drawing, public speaking" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Dream Career / Field</label>
+                  <input type="text" id="pCareerGoal" class="form-input" placeholder="e.g. Software Engineer, Doctor, Designer" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Preferred Stream (if known)</label>
+                  <select id="pStream" class="form-input">
+                    <option value="">Not Decided Yet</option>
+                    <option value="Engineering">Engineering / Technology</option>
+                    <option value="Medicine">Medicine / Health Sciences</option>
+                    <option value="Commerce">Commerce / Business</option>
+                    <option value="Science">Pure Science</option>
+                    <option value="Arts">Arts / Humanities</option>
+                    <option value="Design">Design / Architecture</option>
+                    <option value="Management">Management / BBA</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">📍 Location & Budget</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Your City</label>
+                  <input type="text" id="pLocation" class="form-input" placeholder="e.g. Chennai" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">State</label>
+                  <select id="pState" class="form-input">
+                    <option value="">Select State</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Budget (₹ Lakhs / year)</label>
+                  <select id="pBudget" class="form-input">
+                    <option value="0.5">Under ₹50,000</option>
+                    <option value="1">₹1 Lakh</option>
+                    <option value="2" selected>₹2 Lakhs</option>
+                    <option value="3">₹3 Lakhs</option>
+                    <option value="5">₹5 Lakhs</option>
+                    <option value="10">₹10 Lakhs</option>
+                    <option value="99">No Limit</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Medium of Instruction</label>
+                  <select id="pMedium" class="form-input">
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-full">
+              🚀 Get My Personalised Recommendations
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 4. DASHBOARD                                -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-dashboard" class="view-section">
+      <div class="content-area">
+        <div class="dashboard-header">
+          <div>
+            <h2 id="dashGreeting">Good morning, Student! 👋</h2>
+            <p id="dashSubtext">Here are your personalised recommendations based on your profile.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="showView('profile')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Update Profile
+          </button>
+        </div>
+
+        <!-- Profile Summary Bar -->
+        <div class="profile-summary-bar glass-card">
+          <div class="psb-item"><span class="psb-label">Class</span><span id="dashClass" class="psb-value">—</span></div>
+          <div class="psb-divider"></div>
+          <div class="psb-item"><span class="psb-label">Board</span><span id="dashBoard" class="psb-value">—</span></div>
+          <div class="psb-divider"></div>
+          <div class="psb-item"><span class="psb-label">Marks</span><span id="dashMarks" class="psb-value">—</span></div>
+          <div class="psb-divider"></div>
+          <div class="psb-item"><span class="psb-label">City</span><span id="dashCity" class="psb-value">—</span></div>
+          <div class="psb-divider"></div>
+          <div class="psb-item"><span class="psb-label">Stream</span><span id="dashStream" class="psb-value">Not decided</span></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="section-label mt-6">AI Recommendations</div>
+        <div id="recommendationsGrid" class="recommendations-grid">
+          <div class="rec-loading glass-card">
+            <div class="loading-spinner"></div>
+            <p>Analysing your profile…</p>
+          </div>
+        </div>
+
+        <!-- Nearby Colleges Quick View -->
+        <div class="section-label mt-6">🏫 Nearby Colleges for You</div>
+        <div id="nearbyCollegesPreview" class="nearby-colleges-strip">
+          <div class="rec-loading glass-card">
+            <div class="loading-spinner"></div>
+            <p>Finding colleges near you…</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost mt-3" onclick="showView('colleges')">View All Colleges →</button>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 5. COLLEGE EXPLORER                         -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-colleges" class="view-section">
+      <div class="content-area">
+        <div class="page-header">
+          <h2>🏫 College Explorer</h2>
+          <p>Browse 50+ real colleges with cutoff %, fees, exams, and proximity to your city.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="glass-card college-filters">
+          <div class="filter-row">
+            <div class="form-group flex-1">
+              <label class="form-label">🔍 Search College</label>
+              <input type="text" id="colSearch" class="form-input" placeholder="Search by name or city…" oninput="filterColleges()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stream</label>
+              <select id="colStream" class="form-input" onchange="filterColleges()">
+                <option value="">All Streams</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Science">Science</option>
+                <option value="Arts">Arts</option>
+                <option value="Design">Design</option>
+                <option value="Management">Management</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select id="colType" class="form-input" onchange="filterColleges()">
+                <option value="">All Types</option>
+                <option value="Government">Government</option>
+                <option value="Private">Private</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sort By</label>
+              <select id="colSort" class="form-input" onchange="filterColleges()">
+                <option value="proximity">Near Me First</option>
+                <option value="match">Best Match</option>
+                <option value="rank">NIRF Rank</option>
+                <option value="fees_asc">Fees: Low to High</option>
+                <option value="fees_desc">Fees: High to Low</option>
+                <option value="cutoff">Cutoff %</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-tags" id="filterTags">
+            <span class="filter-tag active-tag" onclick="setProximityFilter('all')">All India</span>
+            <span class="filter-tag" onclick="setProximityFilter('city')">📍 Near My City</span>
+            <span class="filter-tag" onclick="setProximityFilter('state')">🗺️ My State</span>
+          </div>
+        </div>
+
+        <div id="collegesGrid" class="colleges-grid">
+          <div class="rec-loading glass-card">
+            <div class="loading-spinner"></div>
+            <p>Loading colleges…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 6. ROADMAP                                   -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-roadmap" class="view-section">
+      <div class="content-area">
+        <div class="page-header">
+          <h2>🗺️ My Personalised Roadmap</h2>
+          <p id="roadmapSubtext">Your step-by-step plan from your current class to your dream college.</p>
+        </div>
+        <div id="roadmapContainer" class="roadmap-container"></div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 7. ENTRANCE EXAMS                           -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-exams" class="view-section">
+      <div class="content-area">
+        <div class="page-header">
+          <h2>📝 Entrance Exams Guide</h2>
+          <p>All major entrance exams for Indian colleges — eligibility, schedule, and tips.</p>
+        </div>
+        <div class="exams-grid" id="examsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 8. SCHOLARSHIPS                             -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-scholarships" class="view-section">
+      <div class="content-area">
+        <div class="page-header">
+          <h2>💰 Scholarships for School Students</h2>
+          <p>Discover scholarships you can apply to right now, even before Class 12.</p>
+        </div>
+        <div class="scholarships-grid" id="scholarshipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── -->
+    <!-- 9. AI CHAT                                  -->
+    <!-- ──────────────────────────────────────────── -->
+    <section id="view-chat" class="view-section">
+      <div class="content-area chat-layout">
+        <div class="page-header">
+          <h2>🤖 AI Education Assistant</h2>
+          <p>Ask me anything about exams, streams, colleges, or career planning!</p>
+        </div>
+        <div class="glass-card chat-container">
+          <div id="chatMessages" class="chat-messages">
+            <div class="chat-msg bot">
+              <div class="chat-avatar">🤖</div>
+              <div class="chat-bubble">
+                Hi! I'm your EduQuest AI assistant 🎓<br><br>
+                I can help you with:<br>
+                • <strong>Nearby college cutoffs</strong> – just ask "show me colleges near me"<br>
+                • <strong>Exam guidance</strong> – JEE, NEET, BITSAT, CUET<br>
+                • <strong>Stream selection</strong> – PCM vs PCB vs Commerce<br>
+                • <strong>Scholarships</strong> – government and private<br>
+                • <strong>Study roadmap</strong> – what to do class by class<br><br>
+                What would you like to know?
+              </div>
+            </div>
+          </div>
+          <div class="chat-quick-btns">
+            <button class="quick-btn" onclick="sendQuickMessage('Show me colleges near me')">📍 Colleges near me</button>
+            <button class="quick-btn" onclick="sendQuickMessage('How much marks do I need for top colleges?')">📊 Cutoff marks</button>
+            <button class="quick-btn" onclick="sendQuickMessage('Which stream should I choose?')">🎯 Stream advice</button>
+            <button class="quick-btn" onclick="sendQuickMessage('Tell me about scholarships')">💰 Scholarships</button>
+            <button class="quick-btn" onclick="sendQuickMessage('Give me a study roadmap')">🗺️ Roadmap</button>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" class="form-input" placeholder="Ask about colleges, exams, streams…" />
+            <button id="chatSendBtn" class="btn btn-primary" onclick="sendChat()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /mainContent -->
+</div><!-- /app -->
+
+<!-- College Detail Modal -->
+<div id="collegeModal" class="modal-overlay" style="display:none;" onclick="closeCollegeModal(event)">
+  <div class="modal-card glass-card">
+    <button class="modal-close" onclick="closeCollegeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
 </html>

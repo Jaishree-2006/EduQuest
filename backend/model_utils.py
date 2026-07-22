@@ -17,16 +17,25 @@ def load_model():
     return None, None
 
 def prepare_features(vectorizer, profile):
-    # profile is a dict-like with keys: interests, subjects, marks, classLevel
-    text = ' '.join([str(profile.get('interests') or ''), str(profile.get('subjects') or '')])
+    # profile is a dict-like with keys: interests, skills, subjects, marks, classLevel, budget
+    text = ' '.join([
+        str(profile.get('interests') or ''),
+        str(profile.get('skills') or ''),
+        str(profile.get('subjects') or '')
+    ]).lower()
+    
     X_text = vectorizer.transform([text])
+    
     marks = float(profile.get('marks') or 0.0)
     try:
         classnum = float(profile.get('classLevel') or 0)
     except Exception:
         classnum = 0.0
-    X_num = np.array([[marks, classnum]])
+    budget = float(profile.get('budget') or 0.0)
+    
+    X_num = np.array([[marks, classnum, budget]])
     # concatenate sparse and dense
     from scipy.sparse import hstack
     X = hstack([X_text, X_num])
     return X
+
