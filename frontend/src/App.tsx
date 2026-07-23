@@ -13,8 +13,7 @@ import {
   LayoutDashboard, 
   User, 
   ArrowRight, 
-  CheckCircle2, 
-  AlertCircle, 
+
   Send,
   Loader2,
   LogOut,
@@ -251,13 +250,48 @@ const COURSES_CATALOG = [
   }
 ];
 
+const StudentIllustration = () => (
+  <svg width="320" height="240" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" className="max-w-full h-auto mx-auto drop-shadow-md">
+    <circle cx="200" cy="150" r="120" fill="#F3E8FF" fillOpacity="0.6" />
+    <g className="animate-bounce" style={{ animationDuration: '3s' }}>
+      <circle cx="90" cy="80" r="22" fill="#EDE9FE" />
+      <path d="M82 82L90 74L98 82M90 74V88" stroke="#7C3AED" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+    </g>
+    <g className="animate-bounce" style={{ animationDuration: '4s' }}>
+      <circle cx="310" cy="110" r="20" fill="#E0E7FF" />
+      <path d="M302 110C302 105 318 105 318 110C318 116 310 120 310 120C310 120 302 116 302 110Z" stroke="#4F46E5" strokeWidth="2" strokeLinecap="round"/>
+    </g>
+    <path d="M200 45L235 60L200 75L165 60L200 45Z" fill="#7C3AED"/>
+    <path d="M180 67V78C180 82 220 82 220 78V67" stroke="#6D28D9" strokeWidth="2"/>
+    <path d="M235 60V80" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round"/>
+    <circle cx="235" cy="82" r="3" fill="#F59E0B"/>
+    <rect x="110" y="210" width="180" height="24" rx="4" fill="#C4B5FD"/>
+    <rect x="115" y="214" width="170" height="16" rx="2" fill="#DDD6FE"/>
+    <rect x="100" y="234" width="200" height="26" rx="4" fill="#A78BFA"/>
+    <rect x="105" y="238" width="190" height="18" rx="2" fill="#C4B5FD"/>
+    <rect x="90" y="260" width="220" height="28" rx="4" fill="#7C3AED"/>
+    <rect x="95" y="264" width="210" height="20" rx="2" fill="#8B5CF6"/>
+    <path d="M60 230L75 230L70 260L65 260Z" fill="#A78BFA"/>
+    <path d="M55 210C55 210 65 200 68 220C70 200 80 210 80 210" stroke="#10B981" strokeWidth="3" strokeLinecap="round"/>
+    <path d="M160 170L150 210L185 210" stroke="#1E1B4B" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M175 170L170 205L200 205" stroke="#312E81" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <rect x="155" y="120" width="40" height="55" rx="10" fill="#4F46E5"/>
+    <path d="M150 135L170 170" stroke="#3730A3" strokeWidth="4"/>
+    <rect x="130" y="160" width="45" height="6" rx="2" fill="#94A3B8"/>
+    <path d="M140 142L130 160H170L160 142Z" fill="#CBD5E1"/>
+    <circle cx="175" cy="100" r="16" fill="#FDE047"/>
+    <path d="M160 95C160 85 190 85 190 95C190 100 185 110 185 110" stroke="#1E1B4B" strokeWidth="6" strokeLinecap="round"/>
+    <rect x="192" y="130" width="18" height="35" rx="6" fill="#7C3AED"/>
+  </svg>
+);
+
 export default function App() {
   // Navigation & User State
   const [view, setView] = useState<'landing' | 'auth' | 'profile' | 'analyzer-load' | 'dashboard' | 'career-recs' | 'exams' | 'colleges' | 'college-detail' | 'roadmap' | 'scholarships' | 'skills' | 'chat' | 'courses'>('landing');
   const [isSignUp, setIsSignUp] = useState(false);
   const [user, setUser] = useState<{ email: string; name?: string } | null>(null);
   const [collegesDb, setCollegesDb] = useState<College[]>(COLLEGES_DB);
-  const [nearbyColleges, setNearbyColleges] = useState<College[]>([]);
+  const [nearbyColleges, setNearbyColleges] = useState<College[]>([]); // eslint-disable-line @typescript-eslint/no-unused-vars
   
   // Course filtering state
   const [courseSearch, setCourseSearch] = useState('');
@@ -713,25 +747,24 @@ export default function App() {
           </ul>
 
           <div className="header-actions">
-            <button className="icon-btn" onClick={() => setView('chat')} title="Notifications">
+            <div className="icon-btn" style={{ position: 'relative' }} onClick={() => setView('chat')}>
               <Bell size={18} />
-            </button>
-            
+              <div className="notification-badge-num">3</div>
+            </div>
+
             {user ? (
               <div className="flex items-center gap-3">
-                <div className="user-avatar-circle">
+                <div className="user-avatar-circle" style={{ cursor: 'pointer' }} onClick={() => setView('dashboard')}>
                   {(user.name || user.email || 'J')[0].toUpperCase()}
                 </div>
-                <button 
-                  className="btn btn-secondary text-xs py-2 px-3 rounded-xl"
-                  onClick={handleSignOut}
-                >
-                  <LogOut size={14} /> Sign Out
-                </button>
+                <div style={{ cursor: 'pointer' }} onClick={() => setView('dashboard')}>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1e1b4b' }}>{user.name || user.email?.split('@')[0] || 'Student'}</div>
+                </div>
+                <ChevronRight size={14} style={{ color: '#94a3b8' }} />
               </div>
             ) : (
               <button 
-                className="btn btn-secondary text-xs py-2 px-4 rounded-xl font-semibold"
+                className="btn btn-primary text-sm py-2 px-5 rounded-xl font-semibold"
                 onClick={() => { setIsSignUp(false); setView('auth'); }}
               >
                 Sign In
@@ -742,130 +775,127 @@ export default function App() {
       </header>
 
       <div className="app-container flex-1">
-        {/* Sidebar - Visible on internal dashboard & explorer views */}
+        {/* Sidebar - Matching Image 2 exactly */}
         {view !== 'landing' && view !== 'auth' && view !== 'analyzer-load' && (
-          <aside className="sidebar" role="navigation">
-            <div className="sidebar-logo">
+          <aside className="sidebar" role="navigation" style={{ minHeight: 'calc(100vh - 65px)', overflowY: 'auto', justifyContent: 'flex-start' }}>
+            {/* Brand in sidebar */}
+            <div className="sidebar-logo" style={{ marginBottom: '24px' }}>
               <GraduationCap className="text-indigo-600" size={22} />
-              <span>Workspace</span>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#1e1b4b', lineHeight: 1 }}>EduQuest AI</div>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 500 }}>Your Future, Our Guidance</div>
+              </div>
             </div>
-            <ul className="sidebar-nav">
+
+            <ul className="sidebar-nav" style={{ flex: 1 }}>
               <li>
-                <button 
-                  id="sidebar-dash-btn"
+                <button id="sidebar-dash-btn"
                   className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'dashboard' ? 'active' : ''}`}
-                  onClick={() => setView('dashboard')}
-                >
-                  <LayoutDashboard size={18} />
-                  Dashboard
+                  onClick={() => setView('dashboard')}>
+                  <LayoutDashboard size={18} /> Dashboard
                 </button>
               </li>
               <li>
-                <button 
-                  id="sidebar-careers-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'career-recs' ? 'active' : ''}`}
-                  onClick={() => setView('career-recs')}
-                >
-                  <Compass size={18} />
-                  Pathway Tips
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-exams-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'exams' ? 'active' : ''}`}
-                  onClick={() => setView('exams')}
-                >
-                  <Calendar size={18} />
-                  Entrance Exams
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-colleges-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
-                  onClick={() => setView('colleges')}
-                >
-                  <Search size={18} />
-                  College Explorer
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-courses-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'courses' ? 'active' : ''}`}
-                  onClick={() => setView('courses')}
-                >
-                  <BookOpen size={18} />
-                  Courses
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-roadmap-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'roadmap' ? 'active' : ''}`}
-                  onClick={() => setView('roadmap')}
-                >
-                  <Map size={18} />
-                  My Roadmap
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-scholarships-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'scholarships' ? 'active' : ''}`}
-                  onClick={() => setView('scholarships')}
-                >
-                  <DollarSign size={18} />
-                  Scholarships
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-skills-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'skills' ? 'active' : ''}`}
-                  onClick={() => setView('skills')}
-                >
-                  <Award size={18} />
-                  Skills & Prep
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-chat-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'chat' ? 'active' : ''}`}
-                  onClick={() => setView('chat')}
-                >
-                  <MessageSquare size={18} />
-                  AI Assistant
-                </button>
-              </li>
-              <li>
-                <button 
-                  id="sidebar-profile-btn"
+                <button id="sidebar-profile-btn"
                   className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'profile' ? 'active' : ''}`}
-                  onClick={() => setView('profile')}
-                >
-                  <User size={18} />
-                  Update Profile
+                  onClick={() => setView('profile')}>
+                  <User size={18} /> My Profile
                 </button>
               </li>
+              <li>
+                <button id="sidebar-roadmap-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'roadmap' ? 'active' : ''}`}
+                  onClick={() => setView('roadmap')}>
+                  <Map size={18} /> Roadmap
+                </button>
+              </li>
+              <li>
+                <button id="sidebar-colleges-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
+                  onClick={() => setView('colleges')}>
+                  <Search size={18} /> College Explorer
+                </button>
+              </li>
+              <li>
+                <button id="sidebar-courses-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'courses' ? 'active' : ''}`}
+                  onClick={() => setView('courses')}>
+                  <BookOpen size={18} /> Courses & Streams
+                </button>
+              </li>
+              <li>
+                <button id="sidebar-exams-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'exams' ? 'active' : ''}`}
+                  onClick={() => setView('exams')}>
+                  <Calendar size={18} /> Exams
+                </button>
+              </li>
+              <li>
+                <button id="sidebar-scholarships-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'scholarships' ? 'active' : ''}`}
+                  onClick={() => setView('scholarships')}>
+                  <DollarSign size={18} /> Scholarships
+                </button>
+              </li>
+              <li>
+                <button id="sidebar-chat-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'chat' ? 'active' : ''}`}
+                  onClick={() => setView('chat')}>
+                  <MessageSquare size={18} /> AI Chat Assistant
+                </button>
+              </li>
+              <li>
+                <button id="sidebar-careers-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'career-recs' ? 'active' : ''}`}
+                  onClick={() => setView('career-recs')}>
+                  <Bookmark size={18} /> Saved
+                </button>
+              </li>
+              <li>
+                <button className="sidebar-link w-full border-none bg-transparent text-left"
+                  onClick={() => setView('roadmap')}>
+                  <Activity size={18} /> Progress Tracker
+                </button>
+              </li>
+              <li>
+                <button className="sidebar-link w-full border-none bg-transparent text-left">
+                  <Bell size={18} /> Notifications
+                </button>
+              </li>
+
+              {/* Divider */}
+              <li style={{ padding: '8px 14px', borderTop: '1px solid #f1f5f9', marginTop: '8px' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Account</span>
+              </li>
+              <li>
+                <button className={`sidebar-link w-full border-none bg-transparent text-left`}
+                  onClick={() => setView('profile')}>
+                  <Shield size={18} /> Settings
+                </button>
+              </li>
+              {user && (
+                <li>
+                  <button id="signout-btn"
+                    className="sidebar-link w-full border-none bg-transparent text-left"
+                    onClick={handleSignOut}
+                    style={{ color: '#ef4444' }}>
+                    <LogOut size={18} /> Logout
+                  </button>
+                </li>
+              )}
             </ul>
 
-            <div className="pt-4 border-t border-slate-200 mt-auto">
-              <div className="flex items-center justify-between px-2">
-                <span className="text-xs text-slate-500 truncate max-w-[120px]">{user?.email || 'Guest User'}</span>
-                {user && (
-                  <button 
-                    id="signout-btn"
-                    className="bg-transparent border-none text-slate-400 hover:text-red-500 cursor-pointer"
-                    onClick={handleSignOut}
-                    title="Sign Out"
-                  >
-                    <LogOut size={16} />
-                  </button>
-                )}
+            {/* Need Help Card at Bottom */}
+            <div style={{ marginTop: '16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '14px', textAlign: 'center' }}>
+              <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#e0e7ff', margin: '0 auto 8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <User size={16} style={{ color: '#6366f1' }} />
               </div>
+              <div style={{ fontWeight: 700, fontSize: '0.78rem', color: '#1e1b4b', marginBottom: '2px' }}>Need Help?</div>
+              <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginBottom: '10px' }}>Chat with our AI assistant</div>
+              <button className="btn btn-primary" style={{ width: '100%', padding: '8px 12px', fontSize: '0.78rem', borderRadius: '10px' }}
+                onClick={() => setView('chat')}>
+                <MessageSquare size={14} /> Start Chat
+              </button>
             </div>
           </aside>
         )}
@@ -876,16 +906,16 @@ export default function App() {
           {/* 1. LANDING PAGE VIEW (Matching Screenshot) */}
           {view === 'landing' && (
             <div className="max-w-7xl mx-auto px-6 py-10 animated-fade-in">
-              {/* Main Hero Section */}
-              <div className="grid-2 gap-12 items-center mb-12">
-                <div>
+              {/* Main Hero Section with Illustration */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+                <div className="lg:col-span-5">
                   <span className="badge badge-primary mb-4 px-3 py-1 font-bold text-xs uppercase tracking-wider inline-block">
                     AI-POWERED EDUCATIONAL GUIDANCE
                   </span>
-                  <h1 className="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight text-slate-900">
+                  <h1 className="text-3xl lg:text-4xl font-extrabold mb-6 leading-tight text-slate-900">
                     Discover your ideal educational roadmap with personalized AI guidance.
                   </h1>
-                  <p className="text-base text-slate-600 mb-8 leading-relaxed">
+                  <p className="text-sm text-slate-600 mb-8 leading-relaxed">
                     EduQuest AI analyzes your grades, interests, location, and goals to recommend streams, colleges, careers, and skills — so you can make confident decisions for a better future.
                   </p>
                   <div className="flex gap-4">
@@ -905,8 +935,13 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* Center Vector Illustration matching Image 1 */}
+                <div className="lg:col-span-3 hidden lg:block text-center">
+                  <StudentIllustration />
+                </div>
+
                 {/* Right Floating AI Engine Card */}
-                <div className="glass-card p-6 shadow-xl border border-slate-200 rounded-2xl bg-white">
+                <div className="lg:col-span-4 glass-card p-6 shadow-xl border border-slate-200 rounded-2xl bg-white">
                   <div className="flex items-center gap-2 mb-6">
                     <Sparkles className="text-indigo-600" size={20} />
                     <h3 className="m-0 text-lg font-bold text-slate-900">AI Recommendation Engine</h3>
@@ -1244,123 +1279,250 @@ export default function App() {
           </div>
         )}
 
-        {/* 5. STUDENT DASHBOARD VIEW */}
+        {/* 5. STUDENT DASHBOARD VIEW - Matching Image 2 */}
         {view === 'dashboard' && (
-          <div className="animated-fade-in">
-            <header className="flex justify-between items-center mb-8">
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            {/* Welcome Header */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '28px' }}>
               <div>
-                <h2>Student Dashboard</h2>
-                <p>Welcome back! Here is your current educational progress mapping.</p>
+                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1e1b4b', margin: 0 }}>
+                  Welcome back, {user?.name?.split(' ')[0] || 'Student'}! 👋
+                </h2>
+                <p style={{ color: '#64748b', margin: '4px 0 0', fontSize: '0.9rem' }}>Let's build your perfect educational pathway.</p>
               </div>
-              <button 
-                id="dash-reanalyze-btn"
-                className="btn btn-secondary flex items-center gap-2"
-                onClick={() => setView('profile')}
-              >
-                <Sparkles size={16} /> Re-Analyze Profile
-              </button>
-            </header>
-
-            <div className="grid-3 mb-8">
-              <div className="glass-card">
-                <Compass className="text-accent-primary mb-3" size={24} />
-                <h4 className="mb-1 text-text-secondary">Primary Career Path</h4>
-                <p className="text-xl font-bold text-white mb-2">{recs.careers[0]?.title || 'AI & Data Science'}</p>
-                <span className="badge badge-success">{recs.careers[0]?.confidence || '94'}% Confidence Match</span>
-              </div>
-              
-              <div className="glass-card">
-                <Calendar className="text-accent-secondary mb-3" size={24} />
-                <h4 className="mb-1 text-text-secondary">Upcoming Exams</h4>
-                <p className="text-xl font-bold text-white mb-2">{recs.exams[0]?.name || 'JEE Main'}</p>
-                <span className="badge badge-primary">{recs.exams[0]?.date || 'Jan 2027'}</span>
-              </div>
-
-              <div className="glass-card">
-                <Award className="text-accent-success mb-3" size={24} />
-                <h4 className="mb-1 text-text-secondary">Scholarship Goal</h4>
-                <p className="text-xl font-bold text-white mb-2">{recs.scholarships[0]?.name || 'National Merit Scheme'}</p>
-                <span className="badge badge-success">Deadline: Dec 31</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    placeholder="Search colleges, courses, exams..."
+                    style={{
+                      padding: '10px 16px 10px 40px',
+                      borderRadius: '12px',
+                      border: '1.5px solid #e2e8f0',
+                      fontSize: '0.875rem',
+                      width: '280px',
+                      background: '#fff',
+                      color: '#1e1b4b',
+                      fontFamily: 'inherit'
+                    }}
+                  />
+                  <Search size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+                </div>
+                <button className="btn btn-secondary" style={{ padding: '10px 16px', fontSize: '0.875rem' }} onClick={() => setView('profile')}>
+                  <Sparkles size={15} /> Re-Analyze
+                </button>
               </div>
             </div>
 
-            <div className="grid-2 mb-8">
-              <div className="glass-card">
-                <h3 className="mb-4">Saved Colleges</h3>
-                {savedColleges.length === 0 ? (
-                  <p className="text-text-muted">No colleges saved yet. Explore the College Explorer to bookmark colleges.</p>
-                ) : (
-                  <div className="flex flex-col gap-3">
-                    {savedColleges.map(id => {
-                      const col = collegesDb.find(c => c.id === id);
-                      return col ? (
-                        <div key={id} className="p-3 bg-gray-900 bg-opacity-40 border border-gray-800 rounded-lg flex justify-between items-center">
-                          <div>
-                            <span className="font-semibold text-white">{col.name}</span>
-                            <p className="text-xs text-text-muted m-0">{col.location}, {col.state}</p>
-                          </div>
-                          <button 
-                            className="btn btn-secondary py-1 px-3 text-xs"
-                            onClick={() => { setActiveCollegeId(id); setView('college-detail'); }}
-                          >
-                            View Details
-                          </button>
-                        </div>
-                      ) : null;
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <div className="glass-card">
-                <h3 className="mb-4">Nearby College Matches</h3>
-                {nearbyColleges.length === 0 ? (
-                  <p className="text-text-muted">Your location-based recommendations will appear here after you analyze your profile.</p>
-                ) : (
-                  <div className="flex flex-col gap-3">
-                    {nearbyColleges.slice(0, 4).map(col => (
-                      <div key={col.id} className="p-3 bg-gray-900 bg-opacity-40 border border-gray-800 rounded-lg">
-                        <div className="flex justify-between items-start gap-2">
-                          <div>
-                            <span className="font-semibold text-white">{col.name}</span>
-                            <p className="text-xs text-text-muted m-0">{col.location}, {col.state}</p>
-                          </div>
-                          <span className="badge badge-success">{col.matchPct ?? 0}% match</span>
-                        </div>
+            {/* Main 3-Column Grid */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 200px 260px', gap: '20px', marginBottom: '24px', alignItems: 'start' }}>
+              {/* Left: Top Recommended Pathways */}
+              <div className="glass-card" style={{ padding: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                  <h3 style={{ margin: 0, fontSize: '1rem', color: '#1e1b4b' }}>Top Recommended Pathways for You</h3>
+                  <button onClick={() => setView('career-recs')} style={{ background: 'none', border: 'none', color: '#6366f1', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}>View All</button>
+                </div>
+                {[
+                  { title: recs.careers[0]?.title || 'AI & Data Science', icon: <Compass size={18} />, conf: recs.careers[0]?.confidence || 94, color: '#e0e7ff', textColor: '#4338ca' },
+                  { title: recs.careers[1]?.title || 'Computer Science Engineering', icon: <BookOpen size={18} />, conf: recs.careers[1]?.confidence || 91, color: '#f3e8ff', textColor: '#7c3aed' },
+                  { title: recs.careers[2]?.title || 'Biomedical Engineering', icon: <User size={18} />, conf: recs.careers[2]?.confidence || 87, color: '#fce7f3', textColor: '#9d174d' },
+                ].map((item, i) => (
+                  <div key={i} style={{ padding: '12px 16px', background: '#f8fafc', borderRadius: '12px', marginBottom: '10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div style={{ width: 36, height: 36, borderRadius: 10, background: item.color, color: item.textColor, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {item.icon}
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="glass-card">
-                <h3 className="mb-4">Roadmap Roadmap Progress</h3>
-                <div className="flex flex-col gap-4">
-                  {recs.roadmap.slice(0, 3).map((node, index) => (
-                    <div key={index} className="flex gap-3 items-start">
-                      {node.done ? (
-                        <CheckCircle2 className="text-accent-success mt-1" size={18} />
-                      ) : (
-                        <AlertCircle className="text-accent-warning mt-1" size={18} />
-                      )}
                       <div>
-                        <span className="font-semibold text-white">{node.phase}: {node.title}</span>
-                        <p className="text-xs text-text-muted m-0">{node.desc}</p>
+                        <div style={{ fontWeight: 700, fontSize: '0.875rem', color: '#1e1b4b' }}>{item.title}</div>
+                        <div style={{ background: '#e0e7ff', borderRadius: 4, height: 5, marginTop: 5, width: 120, overflow: 'hidden' }}>
+                          <div style={{ background: '#6366f1', height: '100%', width: `${item.conf}%`, borderRadius: 4 }} />
+                        </div>
                       </div>
                     </div>
+                    <span style={{ color: '#10b981', fontWeight: 700, fontSize: '0.78rem' }}>{item.conf}% Confidence</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Center: Profile Strength Circle */}
+              <div className="glass-card" style={{ padding: '20px', textAlign: 'center' }}>
+                <div style={{ position: 'relative', width: 90, height: 90, margin: '0 auto 12px' }}>
+                  <svg viewBox="0 0 90 90" style={{ width: 90, height: 90, transform: 'rotate(-90deg)' }}>
+                    <circle cx="45" cy="45" r="38" fill="none" stroke="#e2e8f0" strokeWidth="8" />
+                    <circle cx="45" cy="45" r="38" fill="none" stroke="#6366f1" strokeWidth="8" strokeDasharray={`${2 * Math.PI * 38 * 0.8} ${2 * Math.PI * 38}`} strokeLinecap="round" />
+                  </svg>
+                  <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.25rem', color: '#1e1b4b' }}>80%</div>
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1e1b4b', marginBottom: '4px' }}>Your Profile Strength</div>
+                <div style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: '16px' }}>Great job! Complete your profile to get even better recommendations.</div>
+                <button className="btn btn-primary" style={{ padding: '8px 16px', fontSize: '0.8rem', width: '100%' }} onClick={() => setView('profile')}>
+                  Complete Profile →
+                </button>
+              </div>
+
+              {/* Right: Upcoming Exams + Saved Colleges */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div className="glass-card" style={{ padding: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.875rem', color: '#1e1b4b' }}>Upcoming Exams</span>
+                    <button onClick={() => setView('exams')} style={{ background: 'none', border: 'none', color: '#6366f1', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}>View All</button>
+                  </div>
+                  {(recs.exams.slice(0, 2).length > 0 ? recs.exams.slice(0, 2) : [
+                    { name: 'JEE Main 2026', date: 'Jan 21, 2026' },
+                    { name: 'NEET 2026', date: 'May 3, 2026' }
+                  ]).map((exam, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', borderBottom: i === 0 ? '1px solid #f1f5f9' : 'none' }}>
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: '#e0e7ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Calendar size={14} style={{ color: '#6366f1' }} />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#1e1b4b' }}>{exam.name}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{exam.date}</div>
+                      </div>
+                      <ChevronRight size={14} style={{ color: '#94a3b8' }} />
+                    </div>
                   ))}
-                  <button 
-                    id="dash-view-roadmap-btn"
-                    className="btn btn-text self-start mt-2 p-0"
-                    onClick={() => setView('roadmap')}
-                  >
-                    View Complete Roadmap <ChevronRight size={14} />
-                  </button>
+                </div>
+                <div className="glass-card" style={{ padding: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.875rem', color: '#1e1b4b' }}>Saved Colleges</span>
+                    <button onClick={() => setView('colleges')} style={{ background: 'none', border: 'none', color: '#6366f1', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}>View All</button>
+                  </div>
+                  {(savedColleges.length > 0 ? savedColleges.slice(0, 2).map(id => collegesDb.find(c => c.id === id)).filter(Boolean) : [
+                    { id: 'anna', name: 'Anna University', location: 'Chennai', state: 'Tamil Nadu' },
+                    { id: 'vit', name: 'VIT Vellore', location: 'Vellore', state: 'Tamil Nadu' }
+                  ] as any[]).map((col: any, i: number) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', borderBottom: i === 0 ? '1px solid #f1f5f9' : 'none', cursor: 'pointer' }}
+                      onClick={() => col.id && savedColleges.includes(col.id) ? (setActiveCollegeId(col.id), setView('college-detail')) : setView('colleges')}>
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: '#f3e8ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Award size={14} style={{ color: '#7c3aed' }} />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#1e1b4b' }}>{col.name}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{col.location}, {col.state}</div>
+                      </div>
+                      <ChevronRight size={14} style={{ color: '#94a3b8' }} />
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          )}
+
+            {/* Quick Access Tabs */}
+            <div style={{ marginBottom: '24px' }}>
+              <h3 style={{ fontSize: '1rem', color: '#1e1b4b', marginBottom: '12px' }}>Quick Access</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px' }}>
+                {[
+                  { label: 'Roadmap', icon: <Map size={18} />, view: 'roadmap' as const },
+                  { label: 'College Explorer', icon: <Search size={18} />, view: 'colleges' as const },
+                  { label: 'Exams', icon: <Calendar size={18} />, view: 'exams' as const },
+                  { label: 'Scholarships', icon: <Award size={18} />, view: 'scholarships' as const },
+                  { label: 'AI Assistant', icon: <MessageSquare size={18} />, view: 'chat' as const },
+                ].map((item, i) => (
+                  <button key={i} className="quick-access-pill" onClick={() => setView(item.view)}>
+                    <span style={{ color: '#6366f1' }}>{item.icon}</span>
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom 3-Column: Personalized Roadmap, Recommended For You, Recent Activity */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px', marginBottom: '24px' }}>
+              {/* Personalized Roadmap */}
+              <div className="glass-card" style={{ padding: '20px' }}>
+                <h3 style={{ fontSize: '0.95rem', color: '#1e1b4b', marginBottom: '16px' }}>Your Personalized Roadmap</h3>
+                {[
+                  { phase: 'Class 10', desc: 'Focus on building strong foundational skills', done: true },
+                  { phase: 'Class 11', desc: 'Choose your stream & explore interests', done: true },
+                  { phase: 'Class 12', desc: 'Prepare for entrance exams', done: false },
+                  { phase: 'Graduation', desc: 'Select the right college & course', done: false },
+                ].map((step, i) => (
+                  <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', marginBottom: i < 3 ? '14px' : 0 }}>
+                    <div style={{ width: 10, height: 10, borderRadius: '50%', background: step.done ? '#10b981' : '#e2e8f0', border: `2px solid ${step.done ? '#10b981' : '#cbd5e1'}`, marginTop: 4, flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.82rem', color: '#1e1b4b' }}>{step.phase}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{step.desc}</div>
+                    </div>
+                  </div>
+                ))}
+                <button onClick={() => setView('roadmap')} style={{ background: 'none', border: 'none', color: '#6366f1', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', marginTop: '12px', display: 'flex', alignItems: 'center', gap: 4 }}>
+                  View Full Roadmap <ArrowRight size={14} />
+                </button>
+              </div>
+
+              {/* Recommended For You */}
+              <div className="glass-card" style={{ padding: '20px' }}>
+                <h3 style={{ fontSize: '0.95rem', color: '#1e1b4b', marginBottom: '12px' }}>Recommended For You</h3>
+                <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+                  {['Courses', 'Skills', 'Certifications'].map((t, i) => (
+                    <span key={i} style={{ padding: '4px 10px', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700, background: i === 0 ? '#6366f1' : '#f1f5f9', color: i === 0 ? '#fff' : '#64748b', cursor: 'pointer' }}>{t}</span>
+                  ))}
+                </div>
+                {[
+                  { title: 'B.Tech in AI & Data Science', sub: '4 Years • Full Time', color: '#e0e7ff' },
+                  { title: 'B.Tech in Computer Science', sub: '4 Years • Full Time', color: '#fce7f3' },
+                  { title: 'B.Tech in Biomedical Engineering', sub: '4 Years • Full Time', color: '#d1fae5' },
+                ].map((c, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 0', borderBottom: i < 2 ? '1px solid #f1f5f9' : 'none' }}>
+                    <div style={{ width: 32, height: 32, borderRadius: 8, background: c.color, flexShrink: 0 }} />
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.78rem', color: '#1e1b4b' }}>{c.title}</div>
+                      <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>{c.sub}</div>
+                    </div>
+                    <ChevronRight size={14} style={{ color: '#94a3b8' }} />
+                  </div>
+                ))}
+                <button onClick={() => setView('courses')} style={{ background: 'none', border: 'none', color: '#6366f1', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', marginTop: '12px', display: 'flex', alignItems: 'center', gap: 4 }}>
+                  Explore All Courses <ArrowRight size={14} />
+                </button>
+              </div>
+
+              {/* Recent Activity */}
+              <div className="glass-card" style={{ padding: '20px' }}>
+                <h3 style={{ fontSize: '0.95rem', color: '#1e1b4b', marginBottom: '16px' }}>Recent Activity</h3>
+                {[
+                  { icon: <Award size={14} />, text: 'Saved Anna University', time: 'Today', bg: '#f3e8ff', color: '#7c3aed' },
+                  { icon: <Compass size={14} />, text: 'Explored AI & Data Science', time: 'Yesterday', bg: '#e0e7ff', color: '#4338ca' },
+                  { icon: <MessageSquare size={14} />, text: 'Asked about JEE Main cutoff', time: '2 days ago', bg: '#d1fae5', color: '#065f46' },
+                  { icon: <User size={14} />, text: 'Updated profile information', time: '3 days ago', bg: '#fce7f3', color: '#9d174d' },
+                ].map((a, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', borderBottom: i < 3 ? '1px solid #f1f5f9' : 'none' }}>
+                    <div style={{ width: 30, height: 30, borderRadius: 8, background: a.bg, color: a.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      {a.icon}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 600, fontSize: '0.78rem', color: '#1e1b4b' }}>{a.text}</div>
+                    </div>
+                    <span style={{ fontSize: '0.7rem', color: '#94a3b8', whiteSpace: 'nowrap' }}>{a.time}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom AI Help Banner */}
+            <div className="banner-ai-help">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                <div style={{ flexShrink: 0 }}>
+                  <svg width="72" height="72" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="45" cy="70" r="18" fill="#C4B5FD" opacity="0.4"/>
+                    <rect x="30" y="52" width="30" height="18" rx="4" fill="#A78BFA"/>
+                    <rect x="33" y="55" width="24" height="12" rx="2" fill="#DDD6FE"/>
+                    <circle cx="45" cy="38" r="12" fill="#FDE047"/>
+                    <path d="M38 34c0-8 14-8 14 0 0 5-4 10-7 12-3-2-7-7-7-12z" stroke="#1E1B4B" strokeWidth="3" strokeLinecap="round"/>
+                    <rect x="52" y="44" width="10" height="22" rx="4" fill="#7C3AED"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', color: '#1e1b4b' }}>Not sure what to do next?</h3>
+                  <p style={{ margin: 0, fontSize: '0.875rem', color: '#475569' }}>Chat with our AI Assistant and get instant answers to all your questions.</p>
+                </div>
+              </div>
+              <button className="btn btn-primary" onClick={() => setView('chat')} style={{ whiteSpace: 'nowrap', padding: '12px 20px' }}>
+                <MessageSquare size={16} /> Chat with AI Assistant
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* 6. CAREER & EDUCATIONAL PATHWAY RECOMMENDATIONS */}
 
