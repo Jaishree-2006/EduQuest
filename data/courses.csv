@@ -1,0 +1,11 @@
+id,title,description,category
+1,Introduction to AI,"Learn the basics of artificial intelligence, covering concepts like machine learning, neural networks, and search algorithms.",Technology
+2,Data Structures,"Fundamentals of data structures such as arrays, linked lists, stacks, queues, trees, and graphs.",Computer Science
+3,Calculus I,"Differential and integral calculus for engineering and scientific applications.",Mathematics
+4,Web Development Basics,"Introduction to HTML, CSS, and JavaScript for building web pages.",Technology
+5,Database Fundamentals,"Learn relational databases, SQL queries, and data modeling.",Computer Science
+6,Machine Learning Intro,"Supervised and unsupervised learning concepts with Python examples.",Technology
+7,Digital Electronics,"Basics of digital logic, circuits, and microcontrollers.",Engineering
+8,Organic Chemistry,"Fundamentals of organic molecules, reactions, and mechanisms.",Chemistry
+9,Creative Writing,"Techniques for storytelling, character development, and narrative structure.",Arts
+10,Financial Accounting,"Principles of accounting, financial statements, and bookkeeping.",Business

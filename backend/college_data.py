@@ -1,6 +1,14 @@
 # college_data.py – EduQuest AI College Dataset
 # 50+ real Indian colleges with cutoff %, city, stream, fees, exams
 
+import json
+from pathlib import Path
+
+DATASET_PATH = Path(__file__).with_name('college_dataset.json')
+
+with DATASET_PATH.open(encoding='utf-8') as fh:
+    EXTRA_COLLEGES = json.load(fh)
+
 COLLEGES = [
     # ─── TAMIL NADU ───────────────────────────────────────────────
     {
@@ -851,6 +859,9 @@ COLLEGES = [
     },
 ]
 
+ALL_COLLEGES = COLLEGES + EXTRA_COLLEGES
+
+
 def get_nearby_colleges(student_city: str, student_state: str, stream: str = None,
                          marks: float = None, budget: float = None):
     """
@@ -865,7 +876,7 @@ def get_nearby_colleges(student_city: str, student_state: str, stream: str = Non
     city_lower = (student_city or '').strip().lower()
     state_lower = (student_state or '').strip().lower()
 
-    for col in COLLEGES:
+    for col in ALL_COLLEGES:
         col_city = col['city'].lower()
         col_state = col['state'].lower()
 

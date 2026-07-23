@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-from model_utils import load_model, prepare_features
+from model_utils import load_model, prepare_features, sync_dataset_on_startup
 from college_data import COLLEGES, get_nearby_colleges
 from auth import init_db, register_user, login_user, get_user_by_token, save_profile, get_profile
 
@@ -14,6 +14,14 @@ from auth import init_db, register_user, login_user, get_user_by_token, save_pro
 init_db()
 
 app = FastAPI(title="EduQuest AI API", version="2.0")
+
+@app.on_event("startup")
+async def startup_event():
+    # Ensure Supabase tables exist and sync initial dataset
+    try:
+        sync_dataset_on_startup()
+    except Exception as e:
+        print(f"Supabase sync failed during startup: {e}")
 
 app.add_middleware(
     CORSMiddleware,
