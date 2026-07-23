@@ -686,7 +686,7 @@ export default function App() {
   });
 
   return (
-    <div className="w-full min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+    <div style={{ width: '100%', minHeight: '100vh', background: '#f8fafc', color: '#1e1b4b', display: 'flex', flexDirection: 'column' }}>
       {/* Top Navigation Header Bar (Matching Target Screenshot) */}
       <header className="header-navbar">
         <div className="header-container">
@@ -901,33 +901,35 @@ export default function App() {
         )}
 
         {/* Main Content Area */}
-        <main className={view === 'landing' || view === 'auth' || view === 'analyzer-load' ? 'w-full p-0' : 'main-content'}>
+        <main style={{ flex: 1, width: '100%' }}>
           
-          {/* 1. LANDING PAGE VIEW (Matching Screenshot) */}
+          {/* 1. LANDING PAGE VIEW (Matching Image 1 Exactly) */}
           {view === 'landing' && (
-            <div className="max-w-7xl mx-auto px-6 py-10 animated-fade-in">
+            <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '40px 24px' }} className="animated-fade-in">
               {/* Main Hero Section with Illustration */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-                <div className="lg:col-span-5">
-                  <span className="badge badge-primary mb-4 px-3 py-1 font-bold text-xs uppercase tracking-wider inline-block">
+              <div className="landing-hero-grid">
+                <div>
+                  <span className="badge badge-primary" style={{ marginBottom: '16px', display: 'inline-block' }}>
                     AI-POWERED EDUCATIONAL GUIDANCE
                   </span>
-                  <h1 className="text-3xl lg:text-4xl font-extrabold mb-6 leading-tight text-slate-900">
+                  <h1 style={{ fontSize: '2.6rem', fontWeight: 800, color: '#1e1b4b', lineHeight: 1.2, marginBottom: '20px' }}>
                     Discover your ideal educational roadmap with personalized AI guidance.
                   </h1>
-                  <p className="text-sm text-slate-600 mb-8 leading-relaxed">
+                  <p style={{ fontSize: '0.95rem', color: '#475569', marginBottom: '28px', lineHeight: 1.6 }}>
                     EduQuest AI analyzes your grades, interests, location, and goals to recommend streams, colleges, careers, and skills — so you can make confident decisions for a better future.
                   </p>
-                  <div className="flex gap-4">
+                  <div style={{ display: 'flex', gap: '16px' }}>
                     <button 
                       id="landing-start-btn"
-                      className="btn btn-primary px-6 py-3 rounded-xl font-semibold flex items-center gap-2"
+                      className="btn btn-primary"
+                      style={{ padding: '14px 28px' }}
                       onClick={() => { setIsSignUp(true); setView('auth'); }}
                     >
                       Get Started <ArrowRight size={18} />
                     </button>
                     <button 
-                      className="btn btn-secondary px-6 py-3 rounded-xl font-semibold flex items-center gap-2"
+                      className="btn btn-secondary"
+                      style={{ padding: '14px 28px' }}
                       onClick={() => { setView('colleges'); }}
                     >
                       <Search size={18} /> Explore Features
@@ -936,94 +938,94 @@ export default function App() {
                 </div>
 
                 {/* Center Vector Illustration matching Image 1 */}
-                <div className="lg:col-span-3 hidden lg:block text-center">
+                <div style={{ textAlign: 'center' }}>
                   <StudentIllustration />
                 </div>
 
-                {/* Right Floating AI Engine Card */}
-                <div className="lg:col-span-4 glass-card p-6 shadow-xl border border-slate-200 rounded-2xl bg-white">
-                  <div className="flex items-center gap-2 mb-6">
-                    <Sparkles className="text-indigo-600" size={20} />
-                    <h3 className="m-0 text-lg font-bold text-slate-900">AI Recommendation Engine</h3>
+                {/* Right Floating AI Engine Card matching Image 1 */}
+                <div className="glass-card" style={{ padding: '24px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
+                    <Sparkles size={20} style={{ color: '#6366f1' }} />
+                    <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#1e1b4b' }}>AI Recommendation Engine</h3>
                   </div>
 
-                  <div className="flex flex-col gap-4">
-                    <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
-                          <Compass size={20} />
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    <div style={{ padding: '12px 14px', background: '#f8fafc', border: '1px solid #f1f5f9', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: 8, background: '#e0e7ff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                          <Compass size={18} />
                         </div>
-                        <span className="font-semibold text-slate-800 text-sm">AI & Data Science Pathway</span>
+                        <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1e1b4b' }}>AI & Data Science Pathway</span>
                       </div>
-                      <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">94% Confidence</span>
+                      <span style={{ color: '#10b981', fontWeight: 700, fontSize: '0.75rem', background: '#d1fae5', padding: '4px 8px', borderRadius: 999 }}>94% Confidence</span>
                     </div>
 
-                    <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
-                          <BookOpen size={20} />
+                    <div style={{ padding: '12px 14px', background: '#f8fafc', border: '1px solid #f1f5f9', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: 8, background: '#e0e7ff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                          <BookOpen size={18} />
                         </div>
-                        <span className="font-semibold text-slate-800 text-sm">Computer Science Engineering</span>
+                        <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1e1b4b' }}>Computer Science Engineering</span>
                       </div>
-                      <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">91% Confidence</span>
+                      <span style={{ color: '#10b981', fontWeight: 700, fontSize: '0.75rem', background: '#d1fae5', padding: '4px 8px', borderRadius: 999 }}>91% Confidence</span>
                     </div>
 
-                    <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600 font-bold">
-                          <User size={20} />
+                    <div style={{ padding: '12px 14px', background: '#f8fafc', border: '1px solid #f1f5f9', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: 8, background: '#f3e8ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                          <User size={18} />
                         </div>
-                        <span className="font-semibold text-slate-800 text-sm">Biomedical Engineering</span>
+                        <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1e1b4b' }}>Biomedical Engineering</span>
                       </div>
-                      <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">87% Confidence</span>
+                      <span style={{ color: '#10b981', fontWeight: 700, fontSize: '0.75rem', background: '#d1fae5', padding: '4px 8px', borderRadius: 999 }}>87% Confidence</span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-400 mt-6 pt-4 border-t border-slate-100 m-0">
+                  <p style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #f1f5f9', margin: 0 }}>
                     *Our models dynamically retrain to ensure up-to-date cutoff and admission accuracy.
                   </p>
                 </div>
               </div>
 
               {/* Feature Cards Section */}
-              <div className="mt-16">
-                <h2 className="text-2xl font-bold text-slate-900 mb-8">Designed to Solve Modern Student Dilemmas</h2>
-                <div className="grid-3">
-                  <div className="glass-card p-6 bg-white border border-slate-200 rounded-2xl flex flex-col justify-between">
+              <div style={{ marginTop: '48px' }}>
+                <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1e1b4b', marginBottom: '24px' }}>Designed to Solve Modern Student Dilemmas</h2>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+                  <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
-                        <Map size={24} />
+                      <div style={{ width: 44, height: 44, borderRadius: 12, background: '#f3e8ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                        <Map size={22} />
                       </div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-2">Personalized Roadmap</h3>
-                      <p className="text-slate-600 text-sm mb-4">A step-by-step guidance timeline from Class 10 to graduation and beyond.</p>
+                      <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e1b4b', marginBottom: 8 }}>Personalized Roadmap</h3>
+                      <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: 16 }}>A step-by-step guidance timeline from Class 10 to graduation and beyond.</p>
                     </div>
-                    <button onClick={() => setView('roadmap')} className="text-indigo-600 font-bold text-sm flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer hover:text-indigo-800">
+                    <button onClick={() => setView('roadmap')} style={{ color: '#6366f1', fontWeight: 700, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer' }}>
                       Explore Roadmap <ArrowRight size={16} />
                     </button>
                   </div>
 
-                  <div className="glass-card p-6 bg-white border border-slate-200 rounded-2xl flex flex-col justify-between">
+                  <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
-                        <Search size={24} />
+                      <div style={{ width: 44, height: 44, borderRadius: 12, background: '#d1fae5', color: '#065f46', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                        <Search size={22} />
                       </div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-2">College Explorer</h3>
-                      <p className="text-slate-600 text-sm mb-4">Search institutions with deep insights into cutoffs, placements, and more.</p>
+                      <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e1b4b', marginBottom: 8 }}>College Explorer</h3>
+                      <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: 16 }}>Search institutions with deep insights into cutoffs, placements, and more.</p>
                     </div>
-                    <button onClick={() => setView('colleges')} className="text-indigo-600 font-bold text-sm flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer hover:text-indigo-800">
+                    <button onClick={() => setView('colleges')} style={{ color: '#6366f1', fontWeight: 700, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer' }}>
                       Explore Colleges <ArrowRight size={16} />
                     </button>
                   </div>
 
-                  <div className="glass-card p-6 bg-white border border-slate-200 rounded-2xl flex flex-col justify-between">
+                  <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
-                        <MessageSquare size={24} />
+                      <div style={{ width: 44, height: 44, borderRadius: 12, background: '#e0e7ff', color: '#4338ca', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                        <MessageSquare size={22} />
                       </div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-2">AI Chat Assistant</h3>
-                      <p className="text-slate-600 text-sm mb-4">Instant answers to any of your stream, selection, test-prep, or admission questions.</p>
+                      <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e1b4b', marginBottom: 8 }}>AI Chat Assistant</h3>
+                      <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: 16 }}>Instant answers to any of your stream, selection, test-prep, or admission questions.</p>
                     </div>
-                    <button onClick={() => setView('chat')} className="text-indigo-600 font-bold text-sm flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer hover:text-indigo-800">
+                    <button onClick={() => setView('chat')} style={{ color: '#6366f1', fontWeight: 700, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', cursor: 'pointer' }}>
                       Start Chatting <ArrowRight size={16} />
                     </button>
                   </div>
@@ -1031,11 +1033,10 @@ export default function App() {
               </div>
 
               {/* Bottom Trust Bar */}
-              <div className="trust-bar mt-12 bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-around text-slate-600 text-sm font-semibold">
-                <div className="flex items-center gap-2"><User size={18} className="text-indigo-600" /> Trusted by 50K+ Students</div>
-                <div className="flex items-center gap-2"><Sparkles size={18} className="text-emerald-600" /> AI-Powered & Data-Driven</div>
-                <div className="flex items-center gap-2"><Shield size={18} className="text-indigo-600" /> Privacy First</div>
-                <div className="flex items-center gap-2"><Activity size={18} className="text-amber-500" /> Updated Daily</div>
+              <div className="trust-bar">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.88rem', color: '#475569' }}><User size={18} style={{ color: '#6366f1' }} /> Trusted by 50K+ Students</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.88rem', color: '#475569' }}><Sparkles size={18} style={{ color: '#10b981' }} /> AI-Powered & Data-Driven</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.88rem', color: '#475569' }}><Shield size={18} style={{ color: '#6366f1' }} /> Privacy First</div>
               </div>
             </div>
           )}
@@ -1044,12 +1045,12 @@ export default function App() {
           {view === 'auth' && (
             <div className="auth-page-container animated-fade-in">
               <div className="auth-card-centralized">
-                <div className="text-center mb-8">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 flex items-center justify-center mx-auto mb-3 text-indigo-600">
+                <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+                  <div style={{ width: 52, height: 52, borderRadius: 16, background: '#e0e7ff', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#6366f1' }}>
                     <GraduationCap size={28} />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900">{isSignUp ? 'Create your Account' : 'Welcome Back'}</h2>
-                  <p className="text-sm text-slate-500 mt-1">Sign in with Supabase to get personalized AI roadmap suggestions</p>
+                  <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1e1b4b', marginBottom: 4 }}>{isSignUp ? 'Create your Account' : 'Welcome Back'}</h2>
+                  <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Sign in with Supabase to get personalized AI roadmap suggestions</p>
                 </div>
 
                 <form onSubmit={handleAuthSubmit}>
@@ -1092,21 +1093,22 @@ export default function App() {
                     />
                   </div>
 
-                  {authError && <p className="text-red-500 text-sm mb-4 font-semibold">{authError}</p>}
+                  {authError && <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: 12, fontWeight: 600 }}>{authError}</p>}
                   <button 
                     id="auth-submit-btn"
                     type="submit" 
-                    className="btn btn-primary w-full mt-2 py-3 rounded-xl font-bold"
+                    className="btn btn-primary"
+                    style={{ width: '100%', marginTop: 8, padding: '14px', borderRadius: 12, fontWeight: 700 }}
                     disabled={authLoading}
                   >
                     {authLoading ? 'Authenticating with Supabase...' : isSignUp ? 'Create Account' : 'Sign In'}
                   </button>
                 </form>
 
-                <div className="text-center mt-6 border-t border-slate-100 pt-4">
+                <div style={{ textAlign: 'center', marginTop: 24, borderTop: '1px solid #f1f5f9', paddingTop: 16 }}>
                   <button 
                     id="auth-toggle-btn"
-                    className="bg-transparent border-none text-indigo-600 font-semibold hover:text-indigo-800 cursor-pointer text-sm"
+                    style={{ background: 'transparent', border: 'none', color: '#6366f1', fontWeight: 700, cursor: 'pointer', fontSize: '0.9rem' }}
                     onClick={() => setIsSignUp(!isSignUp)}
                   >
                     {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
@@ -1118,12 +1120,12 @@ export default function App() {
 
         {/* 3. STUDENT PROFILE WIZARD */}
         {view === 'profile' && (
-          <div className="max-w-3xl mx-auto animated-fade-in py-8">
-            <div className="glass-card mb-8">
-              <h2 className="mb-2">Tell Us About Yourself</h2>
+          <div style={{ maxWidth: 800, margin: '0 auto', padding: '32px 24px' }} className="animated-fade-in">
+            <div className="glass-card" style={{ marginBottom: 32 }}>
+              <h2 style={{ marginBottom: 8 }}>Tell Us About Yourself</h2>
               <p>EduQuest AI uses these metrics to build recommendation features tailored to you.</p>
               
-              <form onSubmit={handleProfileSubmit} className="mt-8">
+              <form onSubmit={handleProfileSubmit} style={{ marginTop: 32 }}>
                 <div className="grid-2">
                   <div className="form-group">
                     <label className="form-label">Class</label>
