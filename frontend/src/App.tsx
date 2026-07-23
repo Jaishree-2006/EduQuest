@@ -20,9 +20,13 @@ import {
   LogOut,
   Bookmark,
   ChevronRight,
-  Filter
+  Filter,
+  Bell,
+  Shield,
+  Activity
 } from 'lucide-react';
-import { supabase } from './lib/supabaseClient';
+import { supabase, saveProfileToSupabase, saveBookmarkToSupabase } from './lib/supabaseClient';
+
 
 
 // Interfaces
@@ -489,6 +493,10 @@ export default function App() {
       stream: profile.subjects
     };
     console.log('Profile payload for MLOps engine:', profilePayload);
+    if (user?.email || email) {
+      saveProfileToSupabase(user?.email || email, profilePayload);
+    }
+
 
 
     try {
@@ -627,6 +635,9 @@ export default function App() {
       setSavedColleges(prev => prev.filter(c => c !== id));
     } else {
       setSavedColleges(prev => [...prev, id]);
+      if (user?.email) {
+        saveBookmarkToSupabase(user.email, id);
+      }
     }
   };
 
@@ -641,293 +652,434 @@ export default function App() {
   });
 
   return (
-    <div className="app-container">
-      {/* Sidebar - Visible on all pages except Landing & Auth */}
-      {view !== 'landing' && view !== 'auth' && view !== 'analyzer-load' && (
-        <aside className="sidebar" role="navigation">
-          <div className="sidebar-logo">
-            <GraduationCap className="text-accent-secondary" />
+    <div className="w-full min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+      {/* Top Navigation Header Bar (Matching Target Screenshot) */}
+      <header className="header-navbar">
+        <div className="header-container">
+          <button className="brand-logo bg-transparent border-none cursor-pointer" onClick={() => setView('landing')}>
+            <GraduationCap className="text-indigo-600" size={28} />
             <span>EduQuest AI</span>
-          </div>
-          <ul className="sidebar-nav">
+          </button>
+
+          <ul className="nav-tabs">
             <li>
               <button 
-                id="sidebar-dash-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'dashboard' ? 'active' : ''}`}
-                onClick={() => setView('dashboard')}
+                className={`nav-tab-link ${view === 'landing' ? 'active' : ''}`}
+                onClick={() => setView('landing')}
               >
-                <LayoutDashboard size={18} />
-                Dashboard
+                Home
               </button>
             </li>
             <li>
               <button 
-                id="sidebar-careers-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'career-recs' ? 'active' : ''}`}
-                onClick={() => setView('career-recs')}
-              >
-                <Compass size={18} />
-                Pathway Tips
-              </button>
-            </li>
-            <li>
-              <button 
-                id="sidebar-exams-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'exams' ? 'active' : ''}`}
-                onClick={() => setView('exams')}
-              >
-                <Calendar size={18} />
-                Entrance Exams
-              </button>
-            </li>
-            <li>
-              <button 
-                id="sidebar-colleges-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
-                onClick={() => setView('colleges')}
-              >
-                <Search size={18} />
-                College Explorer
-              </button>
-            </li>
-            <li>
-              <button 
-                id="sidebar-courses-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'courses' ? 'active' : ''}`}
-                onClick={() => setView('courses')}
-              >
-                <BookOpen size={18} />
-                Courses
-              </button>
-            </li>
-            <li>
-              <button 
-                id="sidebar-roadmap-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'roadmap' ? 'active' : ''}`}
+                className={`nav-tab-link ${view === 'roadmap' ? 'active' : ''}`}
                 onClick={() => setView('roadmap')}
               >
-                <Map size={18} />
-                My Roadmap
+                Roadmap
               </button>
             </li>
             <li>
               <button 
-                id="sidebar-scholarships-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'scholarships' ? 'active' : ''}`}
-                onClick={() => setView('scholarships')}
+                className={`nav-tab-link ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
+                onClick={() => setView('colleges')}
               >
-                <DollarSign size={18} />
-                Scholarships
+                Colleges
               </button>
             </li>
             <li>
               <button 
-                id="sidebar-skills-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'skills' ? 'active' : ''}`}
-                onClick={() => setView('skills')}
+                className={`nav-tab-link ${view === 'career-recs' ? 'active' : ''}`}
+                onClick={() => setView('career-recs')}
               >
-                <Award size={18} />
-                Skills & Prep
+                Careers
               </button>
             </li>
             <li>
               <button 
-                id="sidebar-chat-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'chat' ? 'active' : ''}`}
-                onClick={() => setView('chat')}
+                className={`nav-tab-link ${view === 'exams' ? 'active' : ''}`}
+                onClick={() => setView('exams')}
               >
-                <MessageSquare size={18} />
-                AI Assistant
+                Exams
               </button>
             </li>
             <li>
               <button 
-                id="sidebar-profile-btn"
-                className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'profile' ? 'active' : ''}`}
-                onClick={() => setView('profile')}
+                className={`nav-tab-link ${view === 'courses' ? 'active' : ''}`}
+                onClick={() => setView('courses')}
               >
-                <User size={18} />
-                Update Profile
+                Resources
               </button>
             </li>
           </ul>
 
-          <div className="pt-4 border-t border-gray-800">
-            <div className="flex items-center justify-between mb-4 px-2">
-              <span className="text-xs text-text-muted truncate max-w-[120px]">{user?.email}</span>
-              <button 
-                id="signout-btn"
-                className="bg-transparent border-none text-text-muted hover:text-accent-error cursor-pointer"
-                onClick={handleSignOut}
-                title="Sign Out"
-              >
-                <LogOut size={16} />
-              </button>
-            </div>
-          </div>
-        </aside>
-      )}
-
-      {/* Main Content Pane */}
-      <main className={view === 'landing' || view === 'auth' || view === 'analyzer-load' ? 'w-full p-0' : 'main-content'}>
-        
-        {/* 1. LANDING PAGE VIEW */}
-        {view === 'landing' && (
-          <div className="min-height-screen flex flex-col justify-between py-12 px-6 max-w-6xl mx-auto animated-fade-in">
-            <header className="flex justify-between items-center mb-16">
-              <div className="flex items-center gap-2 font-bold text-xl">
-                <GraduationCap className="text-accent-secondary" />
-                <span>EduQuest AI</span>
+          <div className="header-actions">
+            <button className="icon-btn" onClick={() => setView('chat')} title="Notifications">
+              <Bell size={18} />
+            </button>
+            
+            {user ? (
+              <div className="flex items-center gap-3">
+                <div className="user-avatar-circle">
+                  {(user.name || user.email || 'J')[0].toUpperCase()}
+                </div>
+                <button 
+                  className="btn btn-secondary text-xs py-2 px-3 rounded-xl"
+                  onClick={handleSignOut}
+                >
+                  <LogOut size={14} /> Sign Out
+                </button>
               </div>
+            ) : (
               <button 
-                id="landing-login-btn"
-                className="btn btn-secondary" 
+                className="btn btn-secondary text-xs py-2 px-4 rounded-xl font-semibold"
                 onClick={() => { setIsSignUp(false); setView('auth'); }}
               >
                 Sign In
               </button>
-            </header>
+            )}
+          </div>
+        </div>
+      </header>
 
-            <div className="grid-2 gap-12 items-center mb-16">
-              <div>
-                <span className="badge badge-primary mb-4">MLOps-Engineered Educational Intelligence</span>
-                <h1 className="text-5xl font-extrabold mb-6 leading-tight">
-                  Discover your ideal educational roadmap with personalized AI guidance.
-                </h1>
-                <p className="text-lg text-text-secondary mb-8">
-                  EduQuest AI analyzes your grades, interests, location, and budgets to recommend streams, colleges, exams, and detailed career roadmaps using continuous model improvement.
-                </p>
-                <div className="flex gap-4">
+      <div className="app-container flex-1">
+        {/* Sidebar - Visible on internal dashboard & explorer views */}
+        {view !== 'landing' && view !== 'auth' && view !== 'analyzer-load' && (
+          <aside className="sidebar" role="navigation">
+            <div className="sidebar-logo">
+              <GraduationCap className="text-indigo-600" size={22} />
+              <span>Workspace</span>
+            </div>
+            <ul className="sidebar-nav">
+              <li>
+                <button 
+                  id="sidebar-dash-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'dashboard' ? 'active' : ''}`}
+                  onClick={() => setView('dashboard')}
+                >
+                  <LayoutDashboard size={18} />
+                  Dashboard
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-careers-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'career-recs' ? 'active' : ''}`}
+                  onClick={() => setView('career-recs')}
+                >
+                  <Compass size={18} />
+                  Pathway Tips
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-exams-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'exams' ? 'active' : ''}`}
+                  onClick={() => setView('exams')}
+                >
+                  <Calendar size={18} />
+                  Entrance Exams
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-colleges-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
+                  onClick={() => setView('colleges')}
+                >
+                  <Search size={18} />
+                  College Explorer
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-courses-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'courses' ? 'active' : ''}`}
+                  onClick={() => setView('courses')}
+                >
+                  <BookOpen size={18} />
+                  Courses
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-roadmap-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'roadmap' ? 'active' : ''}`}
+                  onClick={() => setView('roadmap')}
+                >
+                  <Map size={18} />
+                  My Roadmap
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-scholarships-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'scholarships' ? 'active' : ''}`}
+                  onClick={() => setView('scholarships')}
+                >
+                  <DollarSign size={18} />
+                  Scholarships
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-skills-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'skills' ? 'active' : ''}`}
+                  onClick={() => setView('skills')}
+                >
+                  <Award size={18} />
+                  Skills & Prep
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-chat-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'chat' ? 'active' : ''}`}
+                  onClick={() => setView('chat')}
+                >
+                  <MessageSquare size={18} />
+                  AI Assistant
+                </button>
+              </li>
+              <li>
+                <button 
+                  id="sidebar-profile-btn"
+                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'profile' ? 'active' : ''}`}
+                  onClick={() => setView('profile')}
+                >
+                  <User size={18} />
+                  Update Profile
+                </button>
+              </li>
+            </ul>
+
+            <div className="pt-4 border-t border-slate-200 mt-auto">
+              <div className="flex items-center justify-between px-2">
+                <span className="text-xs text-slate-500 truncate max-w-[120px]">{user?.email || 'Guest User'}</span>
+                {user && (
                   <button 
-                    id="landing-start-btn"
-                    className="btn btn-primary"
-                    onClick={() => { setIsSignUp(true); setView('auth'); }}
+                    id="signout-btn"
+                    className="bg-transparent border-none text-slate-400 hover:text-red-500 cursor-pointer"
+                    onClick={handleSignOut}
+                    title="Sign Out"
                   >
-                    Get Started <ArrowRight size={18} />
+                    <LogOut size={16} />
                   </button>
-                  <a href="#features-preview" className="btn btn-secondary">Explore Features</a>
-                </div>
-              </div>
-
-              <div className="glass-card flex flex-col gap-4">
-                <div className="flex items-center gap-2 border-b border-gray-800 pb-3">
-                  <Sparkles className="text-accent-warning" size={20} />
-                  <h3 className="m-0">AI Recommendation Engine</h3>
-                </div>
-                <div className="p-3 bg-gray-900 bg-opacity-40 rounded-lg flex justify-between items-center">
-                  <span>AI & Data Science Pathway</span>
-                  <span className="badge badge-success">94% Confidence</span>
-                </div>
-                <div className="p-3 bg-gray-900 bg-opacity-40 rounded-lg flex justify-between items-center">
-                  <span>Computer Science Engineering</span>
-                  <span className="badge badge-success">91% Confidence</span>
-                </div>
-                <div className="p-3 bg-gray-900 bg-opacity-40 rounded-lg flex justify-between items-center">
-                  <span>Biomedical Engineering</span>
-                  <span className="badge badge-success">87% Confidence</span>
-                </div>
-                <p className="text-xs text-text-muted mt-2">
-                  *Our models dynamically retrain to ensure up-to-date cutoff and admission accuracy.
-                </p>
+                )}
               </div>
             </div>
-
-            <section id="features-preview" className="mt-16 border-t border-gray-800 pt-16">
-              <h2 className="text-center mb-12">Designed to Solve Modern Student Dilemmas</h2>
-              <div className="grid-3">
-                <div className="glass-card">
-                  <Compass className="text-accent-primary mb-4" size={24} />
-                  <h3>Personalized Roadmap</h3>
-                  <p>A step-by-step guidance timeline from Class 10 subjects up to job onboarding.</p>
-                </div>
-                <div className="glass-card">
-                  <Search className="text-accent-secondary mb-4" size={24} />
-                  <h3>College Explorer</h3>
-                  <p>Search institutions with deep insights into what successful applicants typically have.</p>
-                </div>
-                <div className="glass-card">
-                  <MessageSquare className="text-accent-success mb-4" size={24} />
-                  <h3>AI Chat Assistant</h3>
-                  <p>Instant answers to any of your stream-selection, test-prep, or admission questions.</p>
-                </div>
-              </div>
-            </section>
-          </div>
+          </aside>
         )}
 
-        {/* 2. LOGIN / SIGN UP VIEW */}
-        {view === 'auth' && (
-          <div className="min-h-screen flex items-center justify-center px-4 animated-fade-in">
-            <div className="glass-card w-full max-w-md">
-              <div className="text-center mb-8">
-                <GraduationCap className="mx-auto text-accent-primary mb-2" size={40} />
-                <h2>{isSignUp ? 'Create your Account' : 'Welcome Back'}</h2>
-                <p className="text-text-muted">Sign up to get personalized AI roadmap suggestions</p>
+        {/* Main Content Area */}
+        <main className={view === 'landing' || view === 'auth' || view === 'analyzer-load' ? 'w-full p-0' : 'main-content'}>
+          
+          {/* 1. LANDING PAGE VIEW (Matching Screenshot) */}
+          {view === 'landing' && (
+            <div className="max-w-7xl mx-auto px-6 py-10 animated-fade-in">
+              {/* Main Hero Section */}
+              <div className="grid-2 gap-12 items-center mb-12">
+                <div>
+                  <span className="badge badge-primary mb-4 px-3 py-1 font-bold text-xs uppercase tracking-wider inline-block">
+                    AI-POWERED EDUCATIONAL GUIDANCE
+                  </span>
+                  <h1 className="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight text-slate-900">
+                    Discover your ideal educational roadmap with personalized AI guidance.
+                  </h1>
+                  <p className="text-base text-slate-600 mb-8 leading-relaxed">
+                    EduQuest AI analyzes your grades, interests, location, and goals to recommend streams, colleges, careers, and skills — so you can make confident decisions for a better future.
+                  </p>
+                  <div className="flex gap-4">
+                    <button 
+                      id="landing-start-btn"
+                      className="btn btn-primary px-6 py-3 rounded-xl font-semibold flex items-center gap-2"
+                      onClick={() => { setIsSignUp(true); setView('auth'); }}
+                    >
+                      Get Started <ArrowRight size={18} />
+                    </button>
+                    <button 
+                      className="btn btn-secondary px-6 py-3 rounded-xl font-semibold flex items-center gap-2"
+                      onClick={() => { setView('colleges'); }}
+                    >
+                      <Search size={18} /> Explore Features
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right Floating AI Engine Card */}
+                <div className="glass-card p-6 shadow-xl border border-slate-200 rounded-2xl bg-white">
+                  <div className="flex items-center gap-2 mb-6">
+                    <Sparkles className="text-indigo-600" size={20} />
+                    <h3 className="m-0 text-lg font-bold text-slate-900">AI Recommendation Engine</h3>
+                  </div>
+
+                  <div className="flex flex-col gap-4">
+                    <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                          <Compass size={20} />
+                        </div>
+                        <span className="font-semibold text-slate-800 text-sm">AI & Data Science Pathway</span>
+                      </div>
+                      <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">94% Confidence</span>
+                    </div>
+
+                    <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                          <BookOpen size={20} />
+                        </div>
+                        <span className="font-semibold text-slate-800 text-sm">Computer Science Engineering</span>
+                      </div>
+                      <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">91% Confidence</span>
+                    </div>
+
+                    <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600 font-bold">
+                          <User size={20} />
+                        </div>
+                        <span className="font-semibold text-slate-800 text-sm">Biomedical Engineering</span>
+                      </div>
+                      <span className="text-emerald-600 font-bold text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">87% Confidence</span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-400 mt-6 pt-4 border-t border-slate-100 m-0">
+                    *Our models dynamically retrain to ensure up-to-date cutoff and admission accuracy.
+                  </p>
+                </div>
               </div>
 
-              <form onSubmit={handleAuthSubmit}>
-                {isSignUp && (
+              {/* Feature Cards Section */}
+              <div className="mt-16">
+                <h2 className="text-2xl font-bold text-slate-900 mb-8">Designed to Solve Modern Student Dilemmas</h2>
+                <div className="grid-3">
+                  <div className="glass-card p-6 bg-white border border-slate-200 rounded-2xl flex flex-col justify-between">
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+                        <Map size={24} />
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 mb-2">Personalized Roadmap</h3>
+                      <p className="text-slate-600 text-sm mb-4">A step-by-step guidance timeline from Class 10 to graduation and beyond.</p>
+                    </div>
+                    <button onClick={() => setView('roadmap')} className="text-indigo-600 font-bold text-sm flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer hover:text-indigo-800">
+                      Explore Roadmap <ArrowRight size={16} />
+                    </button>
+                  </div>
+
+                  <div className="glass-card p-6 bg-white border border-slate-200 rounded-2xl flex flex-col justify-between">
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                        <Search size={24} />
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 mb-2">College Explorer</h3>
+                      <p className="text-slate-600 text-sm mb-4">Search institutions with deep insights into cutoffs, placements, and more.</p>
+                    </div>
+                    <button onClick={() => setView('colleges')} className="text-indigo-600 font-bold text-sm flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer hover:text-indigo-800">
+                      Explore Colleges <ArrowRight size={16} />
+                    </button>
+                  </div>
+
+                  <div className="glass-card p-6 bg-white border border-slate-200 rounded-2xl flex flex-col justify-between">
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+                        <MessageSquare size={24} />
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 mb-2">AI Chat Assistant</h3>
+                      <p className="text-slate-600 text-sm mb-4">Instant answers to any of your stream, selection, test-prep, or admission questions.</p>
+                    </div>
+                    <button onClick={() => setView('chat')} className="text-indigo-600 font-bold text-sm flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer hover:text-indigo-800">
+                      Start Chatting <ArrowRight size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Trust Bar */}
+              <div className="trust-bar mt-12 bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-around text-slate-600 text-sm font-semibold">
+                <div className="flex items-center gap-2"><User size={18} className="text-indigo-600" /> Trusted by 50K+ Students</div>
+                <div className="flex items-center gap-2"><Sparkles size={18} className="text-emerald-600" /> AI-Powered & Data-Driven</div>
+                <div className="flex items-center gap-2"><Shield size={18} className="text-indigo-600" /> Privacy First</div>
+                <div className="flex items-center gap-2"><Activity size={18} className="text-amber-500" /> Updated Daily</div>
+              </div>
+            </div>
+          )}
+
+          {/* 2. CENTRALIZED LOGIN / SIGN UP VIEW */}
+          {view === 'auth' && (
+            <div className="auth-page-container animated-fade-in">
+              <div className="auth-card-centralized">
+                <div className="text-center mb-8">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 flex items-center justify-center mx-auto mb-3 text-indigo-600">
+                    <GraduationCap size={28} />
+                  </div>
+                  <h2 className="text-2xl font-bold text-slate-900">{isSignUp ? 'Create your Account' : 'Welcome Back'}</h2>
+                  <p className="text-sm text-slate-500 mt-1">Sign in with Supabase to get personalized AI roadmap suggestions</p>
+                </div>
+
+                <form onSubmit={handleAuthSubmit}>
+                  {isSignUp && (
+                    <div className="form-group">
+                      <label className="form-label">Full Name</label>
+                      <input 
+                        id="auth-name-input"
+                        type="text"
+                        required
+                        className="form-input"
+                        placeholder="e.g. Asha Kumar"
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                      />
+                    </div>
+                  )}
                   <div className="form-group">
-                    <label className="form-label">Your Name</label>
+                    <label className="form-label">Email Address</label>
                     <input 
-                      id="auth-name-input"
-                      type="text"
-                      required
-                      className="form-input"
-                      placeholder="e.g. Asha"
-                      value={name}
-                      onChange={e => setName(e.target.value)}
+                      id="auth-email-input"
+                      type="email" 
+                      required 
+                      className="form-input" 
+                      placeholder="student@school.com"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
                     />
                   </div>
-                )}
-                <div className="form-group">
-                  <label className="form-label">Email Address</label>
-                  <input 
-                    id="auth-email-input"
-                    type="email" 
-                    required 
-                    className="form-input" 
-                    placeholder="student@school.com"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">Password</label>
-                  <input 
-                    id="auth-password-input"
-                    type="password" 
-                    required 
-                    className="form-input" 
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                  />
-                </div>
+                  <div className="form-group">
+                    <label className="form-label">Password</label>
+                    <input 
+                      id="auth-password-input"
+                      type="password" 
+                      required 
+                      className="form-input" 
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                    />
+                  </div>
 
-                {authError && <p className="text-accent-error text-sm mt-3">{authError}</p>}
-                <button 
-                  id="auth-submit-btn"
-                  type="submit" 
-                  className="btn btn-primary w-full mt-4"
-                  disabled={authLoading}
-                >
-                  {authLoading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
-                </button>
-              </form>
+                  {authError && <p className="text-red-500 text-sm mb-4 font-semibold">{authError}</p>}
+                  <button 
+                    id="auth-submit-btn"
+                    type="submit" 
+                    className="btn btn-primary w-full mt-2 py-3 rounded-xl font-bold"
+                    disabled={authLoading}
+                  >
+                    {authLoading ? 'Authenticating with Supabase...' : isSignUp ? 'Create Account' : 'Sign In'}
+                  </button>
+                </form>
 
-              <div className="text-center mt-6">
-                <button 
-                  id="auth-toggle-btn"
-                  className="bg-transparent border-none text-accent-primary hover:text-accent-secondary cursor-pointer"
-                  onClick={() => setIsSignUp(!isSignUp)}
-                >
-                  {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
-                </button>
+                <div className="text-center mt-6 border-t border-slate-100 pt-4">
+                  <button 
+                    id="auth-toggle-btn"
+                    className="bg-transparent border-none text-indigo-600 font-semibold hover:text-indigo-800 cursor-pointer text-sm"
+                    onClick={() => setIsSignUp(!isSignUp)}
+                  >
+                    {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* 3. STUDENT PROFILE WIZARD */}
         {view === 'profile' && (
@@ -1748,6 +1900,7 @@ export default function App() {
         )}
 
       </main>
+      </div>
     </div>
   );
 }

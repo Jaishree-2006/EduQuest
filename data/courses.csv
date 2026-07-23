@@ -9,3 +9,18 @@ id,title,description,category
 8,Organic Chemistry,"Fundamentals of organic molecules, reactions, and mechanisms.",Chemistry
 9,Creative Writing,"Techniques for storytelling, character development, and narrative structure.",Arts
 10,Financial Accounting,"Principles of accounting, financial statements, and bookkeeping.",Business
+11,B.Tech Computer Science,"Core computer science, software engineering, algorithms, and cloud computing.",Engineering
+12,B.Tech AI & Data Science,"Deep learning, predictive modeling, big data analytics, and neural networks.",Engineering
+13,MBBS Medicine & Surgery,"Human anatomy, pathology, pharmacology, and clinical practice.",Medical
+14,BDS Dental Surgery,"Oral medicine, dental surgery, and periodontics.",Medical
+15,B.Sc Data Science,"Statistical modeling, R/Python programming, data visualization, and ML tools.",Science
+16,B.Com Financial Analytics,"Corporate accounting, financial modeling, portfolio management, and tax.",Commerce
+17,B.A Applied Psychology,"Human behavior, cognitive science, counseling fundamentals, and research.",Arts
+18,B.Tech Cybersecurity,"Network security, cryptography, ethical hacking, and threat detection.",Engineering
+19,B.Tech Biomedical Engineering,"Medical imaging, bio-instrumentation, tissue engineering, and prosthetics.",Engineering
+20,B.Arch Architecture,"Building design, urban planning, structural mechanics, and CAD modeling.",Design
+21,B.Pharm Pharmacy,"Medicinal chemistry, pharmaceutics, pharmacology, and clinical trial ethics.",Medical
+22,B.BA International Business,"Corporate strategy, international trade, supply chain, and digital marketing.",Management
+23,BA LLB Honors Law,"Constitutional law, corporate law, criminal jurisprudence, and litigation practice.",Law
+24,B.Des UI/UX Design,"User experience research, interaction design, wireframing, and visual prototyping.",Design
+25,B.Sc Biotechnology,"Genomics, molecular biology, bioinformatics, and bioprocess engineering.",Science
