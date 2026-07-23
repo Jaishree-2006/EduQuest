@@ -345,34 +345,9 @@ export default function App() {
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data?.colleges) {
-          setCollegesDb(data.colleges.map((c: any) => ({
-            id: c.id,
-            name: c.name,
-            location: c.city,
-            state: c.state,
-            type: c.type?.includes('Private') ? 'Private' : 'Government',
-            fees: c.fees_per_year,
-            ranking: c.nirf_rank || 0,
-            placementPct: c.placement_pct || 0,
-            hostel: Boolean(c.hostel),
-            overview: c.overview || 'College profile from the EduQuest dataset.',
-            accreditation: c.accreditation || 'Verified academic records',
-            campusSize: 'Campus details available on request',
-            website: c.website || '#',
-            courses: c.courses || [],
-            cutoff: c.cutoff_label || `Expected cutoff ${c.cutoff_percent || 0}%`,
-            expectations: {
-              academic: ['Strong subject fundamentals', 'Consistent academic performance'],
-              skills: ['Communication and problem solving', 'Relevant practical skills'],
-              extracurricular: ['Projects and clubs', 'Leadership and teamwork'],
-              certifications: ['Skill-based certificates'],
-              projects: ['Hands-on project work']
-            },
-            facilities: c.hostel ? ['Hostel accommodation'] : ['Campus facilities available'],
-            cutoffPercent: c.cutoff_percent,
-            matchPct: 0,
-            nearLevel: 'national'
-          })));
+          const mapped = data.colleges.map((c: any) => mapBackendCollegeToUiCollege(c));
+          setCollegesDb(mapped);
+          setNearbyColleges(mapped);
         }
       })
       .catch(() => {
@@ -513,6 +488,8 @@ export default function App() {
       careerGoal: profile.interests,
       stream: profile.subjects
     };
+    console.log('Profile payload for MLOps engine:', profilePayload);
+
 
     try {
       // Logic for recommendations
@@ -1231,10 +1208,10 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* 6. CAREER & EDUCATIONAL PATHWAY RECOMMENDATIONS */}
+
         {view === 'career-recs' && (
           <div className="animated-fade-in">
             <h2 className="mb-2">Your Recommended Pathways</h2>
@@ -1522,7 +1499,10 @@ export default function App() {
               </div>
             </div>
           );
+        })()}
+
         {/* COURSES VIEW */}
+
         {view === 'courses' && (
           <div className="animated-fade-in">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
