@@ -1,0 +1,39 @@
+stages:
+  collect:
+    cmd: .venv\Scripts\python.exe mlops/pipelines/collect_data.py
+    deps:
+    - mlops/pipelines/collect_data.py
+    - params.yaml
+    params:
+    - collect.num_samples
+    - collect.random_state
+    outs:
+    - data/raw/student_profiles.csv
+
+  preprocess:
+    cmd: .venv\Scripts\python.exe mlops/pipelines/preprocess.py
+    deps:
+    - data/raw/student_profiles.csv
+    - mlops/pipelines/preprocess.py
+    - params.yaml
+    params:
+    - preprocess.test_size
+    - preprocess.random_state
+    outs:
+    - data/processed/train_profiles.csv
+    - data/processed/test_profiles.csv
+
+  train:
+    cmd: .venv\Scripts\python.exe mlops/pipelines/train.py
+    deps:
+    - data/processed/train_profiles.csv
+    - data/processed/test_profiles.csv
+    - mlops/pipelines/train.py
+    - params.yaml
+    params:
+    - train.tfidf_max_features
+    - train.ngram_min
+    - train.ngram_max
+    outs:
+    - models/model.joblib
+    - backend/model.joblib

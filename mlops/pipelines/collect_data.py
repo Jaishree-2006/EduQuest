@@ -1,15 +1,29 @@
 import pandas as pd
 import numpy as np
 import os
+import yaml
 from pathlib import Path
 
 # Paths
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+DATA_DIR = ROOT_DIR / "data"
 RAW_DATA_PATH = DATA_DIR / "raw" / "student_profiles.csv"
+PARAMS_PATH = ROOT_DIR / "params.yaml"
 
-def collect_student_data(num_samples=1200):
-    print("Starting data collection phase...")
-    np.random.seed(42)
+def load_params():
+    if PARAMS_PATH.exists():
+        with open(PARAMS_PATH, 'r') as f:
+            params = yaml.safe_load(f)
+            return params.get("collect", {})
+    return {}
+
+def collect_student_data():
+    params = load_params()
+    num_samples = params.get("num_samples", 1200)
+    seed = params.get("random_state", 42)
+    
+    print(f"Starting data collection phase (samples: {num_samples}, seed: {seed})...")
+    np.random.seed(seed)
     
     # Generate student profile fields
     classes = np.random.choice([9, 10, 11, 12], size=num_samples, p=[0.2, 0.2, 0.3, 0.3])
@@ -61,7 +75,6 @@ def collect_student_data(num_samples=1200):
         "Fine Arts & Design"
     ]
     
-    # Select pools based on target pathway to align synthetic inputs with logical ground truths
     indices = np.random.choice(len(pathways), size=num_samples)
     
     collected_interests = [interests_pool[idx] for idx in indices]

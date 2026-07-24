@@ -1,13 +1,27 @@
 import pandas as pd
 import os
+import yaml
 from pathlib import Path
 from sklearn.model_selection import train_test_split
 
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+DATA_DIR = ROOT_DIR / "data"
 RAW_DATA_PATH = DATA_DIR / "raw" / "student_profiles.csv"
 PROCESSED_DIR = DATA_DIR / "processed"
+PARAMS_PATH = ROOT_DIR / "params.yaml"
+
+def load_params():
+    if PARAMS_PATH.exists():
+        with open(PARAMS_PATH, 'r') as f:
+            params = yaml.safe_load(f)
+            return params.get("preprocess", {})
+    return {}
 
 def preprocess_data():
+    params = load_params()
+    test_size = params.get("test_size", 0.2)
+    seed = params.get("random_state", 42)
+
     print("Starting preprocessing phase...")
     if not RAW_DATA_PATH.exists():
         raise FileNotFoundError(f"Raw data file not found at {RAW_DATA_PATH}. Run collect_data.py first.")
@@ -25,7 +39,7 @@ def preprocess_data():
     df["classLevel"] = df["classLevel"].fillna(10).astype(int)
     
     # Train-test split
-    train_df, test_df = train_test_split(df, test_size=0.2, random_state=42, stratify=df["target_pathway"])
+    train_df, test_df = train_test_split(df, test_size=test_size, random_state=seed, stratify=df["target_pathway"])
     
     # Save processed CSVs
     os.makedirs(PROCESSED_DIR, exist_ok=True)

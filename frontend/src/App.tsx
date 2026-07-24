@@ -753,7 +753,7 @@ export default function App() {
             </div>
 
             {user ? (
-              <div className="flex items-center gap-3">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div className="user-avatar-circle" style={{ cursor: 'pointer' }} onClick={() => setView('dashboard')}>
                   {(user.name || user.email || 'J')[0].toUpperCase()}
                 </div>
@@ -764,7 +764,8 @@ export default function App() {
               </div>
             ) : (
               <button 
-                className="btn btn-primary text-sm py-2 px-5 rounded-xl font-semibold"
+                className="btn btn-primary"
+                style={{ fontSize: '0.875rem', padding: '8px 20px', borderRadius: 12 }}
                 onClick={() => { setIsSignUp(false); setView('auth'); }}
               >
                 Sign In
@@ -774,13 +775,13 @@ export default function App() {
         </div>
       </header>
 
-      <div className="app-container flex-1">
+      <div className="app-container" style={{ flex: 1 }}>
         {/* Sidebar - Matching Image 2 exactly */}
         {view !== 'landing' && view !== 'auth' && view !== 'analyzer-load' && (
           <aside className="sidebar" role="navigation" style={{ minHeight: 'calc(100vh - 65px)', overflowY: 'auto', justifyContent: 'flex-start' }}>
             {/* Brand in sidebar */}
             <div className="sidebar-logo" style={{ marginBottom: '24px' }}>
-              <GraduationCap className="text-indigo-600" size={22} />
+              <GraduationCap size={22} style={{ color: '#6366f1' }} />
               <div>
                 <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#1e1b4b', lineHeight: 1 }}>EduQuest AI</div>
                 <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 500 }}>Your Future, Our Guidance</div>
@@ -790,75 +791,75 @@ export default function App() {
             <ul className="sidebar-nav" style={{ flex: 1 }}>
               <li>
                 <button id="sidebar-dash-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'dashboard' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'dashboard' ? 'active' : ''}`}
                   onClick={() => setView('dashboard')}>
                   <LayoutDashboard size={18} /> Dashboard
                 </button>
               </li>
               <li>
                 <button id="sidebar-profile-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'profile' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'profile' ? 'active' : ''}`}
                   onClick={() => setView('profile')}>
                   <User size={18} /> My Profile
                 </button>
               </li>
               <li>
                 <button id="sidebar-roadmap-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'roadmap' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'roadmap' ? 'active' : ''}`}
                   onClick={() => setView('roadmap')}>
                   <Map size={18} /> Roadmap
                 </button>
               </li>
               <li>
                 <button id="sidebar-colleges-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'colleges' || view === 'college-detail' ? 'active' : ''}`}
                   onClick={() => setView('colleges')}>
                   <Search size={18} /> College Explorer
                 </button>
               </li>
               <li>
                 <button id="sidebar-courses-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'courses' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'courses' ? 'active' : ''}`}
                   onClick={() => setView('courses')}>
-                  <BookOpen size={18} /> Courses & Streams
+                  <BookOpen size={18} /> Courses &amp; Streams
                 </button>
               </li>
               <li>
                 <button id="sidebar-exams-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'exams' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'exams' ? 'active' : ''}`}
                   onClick={() => setView('exams')}>
                   <Calendar size={18} /> Exams
                 </button>
               </li>
               <li>
                 <button id="sidebar-scholarships-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'scholarships' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'scholarships' ? 'active' : ''}`}
                   onClick={() => setView('scholarships')}>
                   <DollarSign size={18} /> Scholarships
                 </button>
               </li>
               <li>
                 <button id="sidebar-chat-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'chat' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'chat' ? 'active' : ''}`}
                   onClick={() => setView('chat')}>
                   <MessageSquare size={18} /> AI Chat Assistant
                 </button>
               </li>
               <li>
                 <button id="sidebar-careers-btn"
-                  className={`sidebar-link w-full border-none bg-transparent text-left ${view === 'career-recs' ? 'active' : ''}`}
+                  className={`sidebar-link ${view === 'career-recs' ? 'active' : ''}`}
                   onClick={() => setView('career-recs')}>
                   <Bookmark size={18} /> Saved
                 </button>
               </li>
               <li>
-                <button className="sidebar-link w-full border-none bg-transparent text-left"
+                <button className="sidebar-link"
                   onClick={() => setView('roadmap')}>
                   <Activity size={18} /> Progress Tracker
                 </button>
               </li>
               <li>
-                <button className="sidebar-link w-full border-none bg-transparent text-left">
+                <button className="sidebar-link">
                   <Bell size={18} /> Notifications
                 </button>
               </li>
@@ -868,7 +869,7 @@ export default function App() {
                 <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Account</span>
               </li>
               <li>
-                <button className={`sidebar-link w-full border-none bg-transparent text-left`}
+                <button className="sidebar-link"
                   onClick={() => setView('profile')}>
                   <Shield size={18} /> Settings
                 </button>
@@ -876,7 +877,7 @@ export default function App() {
               {user && (
                 <li>
                   <button id="signout-btn"
-                    className="sidebar-link w-full border-none bg-transparent text-left"
+                    className="sidebar-link"
                     onClick={handleSignOut}
                     style={{ color: '#ef4444' }}>
                     <LogOut size={18} /> Logout
@@ -1271,12 +1272,12 @@ export default function App() {
 
         {/* 4. AI ANALYSIS LOADING ANIMATION */}
         {view === 'analyzer-load' && (
-          <div className="min-h-screen flex flex-col items-center justify-center text-center px-6 animated-fade-in">
-            <Loader2 className="animate-spin text-accent-primary mb-6" size={60} />
-            <h2 className="mb-2">Analyzing your profile...</h2>
-            <p className="text-accent-secondary font-mono max-w-md">{loadingPhrase}</p>
-            <div className="w-64 bg-gray-800 h-1.5 rounded-full overflow-hidden mt-6">
-              <div className="bg-accent-primary h-full animate-[pulse_1.5s_infinite] w-full"></div>
+          <div style={{ minHeight: 'calc(100vh - 65px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 24px' }} className="animated-fade-in">
+            <Loader2 style={{ animation: 'spin 1s linear infinite', color: '#6366f1', marginBottom: 24 }} size={60} />
+            <h2 style={{ marginBottom: 8 }}>Analyzing your profile...</h2>
+            <p style={{ color: '#8b5cf6', fontFamily: 'monospace', maxWidth: 400 }}>{loadingPhrase}</p>
+            <div style={{ width: 256, background: '#e2e8f0', height: 6, borderRadius: 9999, overflow: 'hidden', marginTop: 24 }}>
+              <div style={{ background: '#6366f1', height: '100%', width: '100%', animation: 'pulse 1.5s infinite' }}></div>
             </div>
           </div>
         )}
@@ -1529,31 +1530,30 @@ export default function App() {
         {/* 6. CAREER & EDUCATIONAL PATHWAY RECOMMENDATIONS */}
 
         {view === 'career-recs' && (
-          <div className="animated-fade-in">
-            <h2 className="mb-2">Your Recommended Pathways</h2>
-            <p className="mb-8">Based on our machine learning analysis matching your marks and skills.</p>
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>Your Recommended Pathways</h2>
+            <p style={{ marginBottom: 32, color: '#64748b' }}>Based on our machine learning analysis matching your marks and skills.</p>
 
-            <div className="flex flex-col gap-6">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
               {recs.careers.map((c, i) => (
-                <div key={i} className="glass-card flex justify-between items-start">
+                <div key={i} className="glass-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="m-0 text-white">{c.title}</h3>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+                      <h3 style={{ margin: 0, color: '#1e1b4b' }}>{c.title}</h3>
                       <span className="badge badge-success">{c.confidence}% Confidence</span>
                     </div>
-                    <p className="text-text-secondary">{c.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="glass-card mt-8">
-              <h3 className="mb-4">Suggested Degrees & Course Streams</h3>
+            <div className="glass-card" style={{ marginTop: 32 }}>
+              <h3 style={{ marginBottom: 16 }}>Suggested Degrees &amp; Course Streams</h3>
               <div className="grid-2">
                 {recs.courses.map((course, idx) => (
-                  <div key={idx} className="p-4 bg-gray-900 bg-opacity-40 border border-gray-800 rounded-lg flex items-center gap-3">
-                    <BookOpen className="text-accent-primary" size={20} />
-                    <span className="font-semibold text-white">{course}</span>
+                  <div key={idx} style={{ padding: '12px 16px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <BookOpen size={20} style={{ color: '#6366f1', flexShrink: 0 }} />
+                    <span style={{ fontWeight: 600, color: '#1e1b4b' }}>{course}</span>
                   </div>
                 ))}
               </div>
@@ -1563,23 +1563,23 @@ export default function App() {
 
         {/* 7. ENTRANCE EXAM RECOMMENDATIONS */}
         {view === 'exams' && (
-          <div className="animated-fade-in">
-            <h2 className="mb-2">Recommended Entrance Examinations</h2>
-            <p className="mb-8">Exams you should qualify for based on your career interests and profile.</p>
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>Recommended Entrance Examinations</h2>
+            <p style={{ marginBottom: 32, color: '#64748b' }}>Exams you should qualify for based on your career interests and profile.</p>
 
             <div className="grid-2">
               {recs.exams.map((ex, idx) => (
-                <div key={idx} className="glass-card flex flex-col justify-between">
+                <div key={idx} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <div className="flex justify-between items-start mb-4">
-                      <h3 className="text-white m-0">{ex.name}</h3>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
+                      <h3 style={{ color: '#1e1b4b', margin: 0 }}>{ex.name}</h3>
                       <span className="badge badge-primary">Important</span>
                     </div>
-                    <p className="text-sm mb-4"><strong>Eligibility:</strong> {ex.eligibility}</p>
+                    <p style={{ fontSize: '0.875rem', marginBottom: 16 }}><strong>Eligibility:</strong> {ex.eligibility}</p>
                   </div>
-                  <div className="border-t border-gray-800 pt-4 mt-4 flex justify-between items-center text-xs text-text-muted">
+                  <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 16, marginTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#94a3b8' }}>
                     <span>Expected Date:</span>
-                    <span className="font-bold text-accent-warning">{ex.date}</span>
+                    <span style={{ fontWeight: 700, color: '#f59e0b' }}>{ex.date}</span>
                   </div>
                 </div>
               ))}
@@ -1589,17 +1589,17 @@ export default function App() {
 
         {/* 8. COLLEGE RECOMMENDATIONS */}
         {view === 'colleges' && (
-          <div className="animated-fade-in">
-            <h2 className="mb-2">College Recommendations</h2>
-            <p className="mb-8">Colleges that match your profile. Filter options below to narrow your selection.</p>
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>College Recommendations</h2>
+            <p style={{ marginBottom: 32, color: '#64748b' }}>Colleges that match your profile. Filter options below to narrow your selection.</p>
 
             {/* Filter Panel */}
-            <div className="glass-card mb-8">
-              <div className="flex items-center gap-2 mb-4 border-b border-gray-800 pb-3">
-                <Filter size={18} className="text-accent-primary" />
-                <h3 className="m-0 text-sm font-semibold uppercase tracking-wider text-text-secondary">Search & Filters</h3>
+            <div className="glass-card" style={{ marginBottom: 32 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, borderBottom: '1px solid #f1f5f9', paddingBottom: 12 }}>
+                <Filter size={18} style={{ color: '#6366f1' }} />
+                <h3 style={{ margin: 0, fontSize: '0.875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#64748b' }}>Search &amp; Filters</h3>
               </div>
-              <div className="grid-3 mb-4">
+              <div className="grid-3" style={{ marginBottom: 16 }}>
                 <div className="form-group">
                   <label className="form-label">Search College Name / Location</label>
                   <input 
@@ -1638,7 +1638,7 @@ export default function App() {
                   </select>
                 </div>
               </div>
-              <div className="form-group m-0">
+              <div className="form-group" style={{ margin: 0 }}>
                 <label className="form-label">Max Annual Fees: ₹{filterMaxFees.toLocaleString()}</label>
                 <input 
                   id="college-fees-slider"
@@ -1646,7 +1646,7 @@ export default function App() {
                   min={50000} 
                   max={350000} 
                   step={10000}
-                  className="w-full accent-blue-500"
+                  style={{ width: '100%', accentColor: '#6366f1' }}
                   value={filterMaxFees}
                   onChange={e => setFilterMaxFees(Number(e.target.value))}
                 />
@@ -1656,38 +1656,39 @@ export default function App() {
             {/* Colleges Grid */}
             <div className="grid-3">
               {filteredColleges.map(c => (
-                <div key={c.id} className="glass-card flex flex-col justify-between">
+                <div key={c.id} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-xs text-accent-secondary font-bold uppercase">{c.type}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+                      <span style={{ fontSize: '0.75rem', color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase' }}>{c.type}</span>
                       <button 
-                        className="bg-transparent border-none text-text-muted hover:text-accent-warning cursor-pointer"
+                        style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
                         onClick={() => toggleSaveCollege(c.id)}
                         title="Bookmark College"
                       >
-                        <Bookmark size={18} fill={savedColleges.includes(c.id) ? 'var(--accent-warning)' : 'none'} className={savedColleges.includes(c.id) ? 'text-accent-warning' : 'text-text-muted'} />
+                        <Bookmark size={18} fill={savedColleges.includes(c.id) ? '#f59e0b' : 'none'} style={{ color: savedColleges.includes(c.id) ? '#f59e0b' : '#94a3b8' }} />
                       </button>
                     </div>
-                    <h3 className="text-white text-lg mb-1">{c.name}</h3>
-                    <p className="text-xs text-text-muted mb-4">{c.location}, {c.state}</p>
+                    <h3 style={{ color: '#1e1b4b', fontSize: '1.1rem', marginBottom: 4 }}>{c.name}</h3>
+                    <p style={{ fontSize: '0.75rem', color: '#94a3b8', marginBottom: 16 }}>{c.location}, {c.state}</p>
                     
-                    <div className="flex flex-col gap-2 mb-4 text-xs text-text-secondary">
-                      <div className="flex justify-between">
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16, fontSize: '0.8rem', color: '#64748b' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                         <span>NIRF Rank:</span>
-                        <span className="font-semibold text-white">#{c.ranking}</span>
+                        <span style={{ fontWeight: 700, color: '#1e1b4b' }}>#{c.ranking}</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                         <span>Placement Pct:</span>
-                        <span className="font-semibold text-white">{c.placementPct}%</span>
+                        <span style={{ fontWeight: 700, color: '#1e1b4b' }}>{c.placementPct}%</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                         <span>Annual Fees:</span>
-                        <span className="font-semibold text-white">₹{c.fees.toLocaleString()}</span>
+                        <span style={{ fontWeight: 700, color: '#1e1b4b' }}>₹{c.fees.toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
                   <button 
-                    className="btn btn-primary w-full py-2 text-xs"
+                    className="btn btn-primary"
+                    style={{ width: '100%', padding: '10px', fontSize: '0.8rem' }}
                     onClick={() => { setActiveCollegeId(c.id); setView('college-detail'); }}
                   >
                     View College Details
@@ -1702,12 +1703,12 @@ export default function App() {
         {view === 'college-detail' && (() => {
           const col = collegesDb.find(c => c.id === activeCollegeId) || collegesDb[0] || COLLEGES_DB[0];
           return (
-            <div className="animated-fade-in">
-              <header className="flex justify-between items-start mb-6">
+            <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
                 <div>
-                  <span className="badge badge-primary mb-2">{col.type} Institution</span>
-                  <h2>{col.name}</h2>
-                  <p className="m-0">{col.location}, {col.state} · Official Website: <a href={`https://${col.website}`} target="_blank" rel="noreferrer" className="text-accent-primary">{col.website}</a></p>
+                  <span className="badge badge-primary" style={{ marginBottom: 8, display: 'inline-block' }}>{col.type} Institution</span>
+                  <h2 style={{ margin: 0 }}>{col.name}</h2>
+                  <p style={{ margin: '4px 0 0', color: '#64748b' }}>{col.location}, {col.state} · <a href={`https://${col.website}`} target="_blank" rel="noreferrer" style={{ color: '#6366f1' }}>{col.website}</a></p>
                 </div>
                 <button 
                   id="college-back-btn"
@@ -1716,74 +1717,74 @@ export default function App() {
                 >
                   Back to Explorer
                 </button>
-              </header>
+              </div>
 
-              <div className="grid-3 gap-6 mb-8">
+              <div className="grid-3" style={{ gap: 24, marginBottom: 32 }}>
                 <div className="glass-card">
-                  <span className="text-xs text-text-muted uppercase">Accreditation</span>
-                  <h3 className="m-0 text-white">{col.accreditation}</h3>
+                  <span style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}>Accreditation</span>
+                  <h3 style={{ margin: 0, color: '#1e1b4b' }}>{col.accreditation}</h3>
                 </div>
                 <div className="glass-card">
-                  <span className="text-xs text-text-muted uppercase">Campus Size</span>
-                  <h3 className="m-0 text-white">{col.campusSize}</h3>
+                  <span style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}>Campus Size</span>
+                  <h3 style={{ margin: 0, color: '#1e1b4b' }}>{col.campusSize}</h3>
                 </div>
                 <div className="glass-card">
-                  <span className="text-xs text-text-muted uppercase font-bold text-accent-success">NIRF Rank</span>
-                  <h3 className="m-0 text-white">#{col.ranking} Overall</h3>
+                  <span style={{ fontSize: '0.75rem', color: '#10b981', textTransform: 'uppercase', fontWeight: 700, display: 'block', marginBottom: 4 }}>NIRF Rank</span>
+                  <h3 style={{ margin: 0, color: '#1e1b4b' }}>#{col.ranking} Overall</h3>
                 </div>
               </div>
 
-              <div className="glass-card mb-8">
-                <h3 className="mb-4">Institution Overview</h3>
-                <p className="text-text-secondary leading-relaxed">{col.overview}</p>
-                <div className="mt-4 pt-4 border-t border-gray-800">
-                  <h4 className="text-white mb-2">Available Courses Offered</h4>
-                  <div className="flex flex-wrap gap-2">
+              <div className="glass-card" style={{ marginBottom: 32 }}>
+                <h3 style={{ marginBottom: 16 }}>Institution Overview</h3>
+                <p style={{ color: '#64748b', lineHeight: 1.7 }}>{col.overview}</p>
+                <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid #f1f5f9' }}>
+                  <h4 style={{ color: '#1e1b4b', marginBottom: 8 }}>Available Courses Offered</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {col.courses.map((crs, i) => (
-                      <span key={i} className="p-2 bg-gray-900 bg-opacity-40 border border-gray-800 text-xs rounded-lg text-white font-medium">{crs}</span>
+                      <span key={i} style={{ padding: '6px 12px', background: '#f8fafc', border: '1px solid #e2e8f0', fontSize: '0.75rem', borderRadius: 8, color: '#1e1b4b', fontWeight: 500 }}>{crs}</span>
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* The UNIQUE Feature: "What the College Expects from Students" */}
-              <div className="glass-card mb-8 border-accent-secondary border-opacity-30">
-                <div className="flex items-center gap-2 border-b border-gray-800 pb-3 mb-4">
-                  <Sparkles className="text-accent-secondary" size={22} />
-                  <h3 className="m-0 text-white">What Successful Applicants Typically Have</h3>
+              {/* What the College Expects */}
+              <div className="glass-card" style={{ marginBottom: 32, borderColor: '#d8b4fe' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, borderBottom: '1px solid #f1f5f9', paddingBottom: 12, marginBottom: 16 }}>
+                  <Sparkles size={22} style={{ color: '#8b5cf6' }} />
+                  <h3 style={{ margin: 0, color: '#1e1b4b' }}>What Successful Applicants Typically Have</h3>
                 </div>
                 
-                <div className="grid-2 gap-6">
+                <div className="grid-2" style={{ gap: 24 }}>
                   <div>
-                    <h4 className="text-accent-primary text-sm uppercase mb-2">Academic Core Requirements</h4>
-                    <ul className="pl-4 list-disc text-sm text-text-secondary flex flex-col gap-2">
+                    <h4 style={{ color: '#6366f1', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: 8 }}>Academic Core Requirements</h4>
+                    <ul style={{ paddingLeft: 16, listStyleType: 'disc', fontSize: '0.875rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {col.expectations.academic.map((ac, i) => <li key={i}>{ac}</li>)}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-accent-secondary text-sm uppercase mb-2">Practical Skills Expected</h4>
-                    <ul className="pl-4 list-disc text-sm text-text-secondary flex flex-col gap-2">
+                    <h4 style={{ color: '#8b5cf6', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: 8 }}>Practical Skills Expected</h4>
+                    <ul style={{ paddingLeft: 16, listStyleType: 'disc', fontSize: '0.875rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: 8 }}>
                       {col.expectations.skills.map((sk, i) => <li key={i}>{sk}</li>)}
                     </ul>
                   </div>
                 </div>
 
-                <div className="grid-3 gap-6 mt-6 pt-6 border-t border-gray-800">
+                <div className="grid-3" style={{ gap: 24, marginTop: 24, paddingTop: 24, borderTop: '1px solid #f1f5f9' }}>
                   <div>
-                    <h4 className="text-accent-success text-sm uppercase mb-2">Extracurricular Record</h4>
-                    <ul className="pl-4 list-disc text-xs text-text-secondary flex flex-col gap-1">
+                    <h4 style={{ color: '#10b981', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: 8 }}>Extracurricular Record</h4>
+                    <ul style={{ paddingLeft: 16, listStyleType: 'disc', fontSize: '0.75rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: 4 }}>
                       {col.expectations.extracurricular.map((ex, i) => <li key={i}>{ex}</li>)}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-accent-warning text-sm uppercase mb-2">Recommended Certifications</h4>
-                    <ul className="pl-4 list-disc text-xs text-text-secondary flex flex-col gap-1">
+                    <h4 style={{ color: '#f59e0b', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: 8 }}>Recommended Certifications</h4>
+                    <ul style={{ paddingLeft: 16, listStyleType: 'disc', fontSize: '0.75rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: 4 }}>
                       {col.expectations.certifications.map((ct, i) => <li key={i}>{ct}</li>)}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-accent-primary text-sm uppercase mb-2">Recommended Projects</h4>
-                    <ul className="pl-4 list-disc text-xs text-text-secondary flex flex-col gap-1">
+                    <h4 style={{ color: '#6366f1', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: 8 }}>Recommended Projects</h4>
+                    <ul style={{ paddingLeft: 16, listStyleType: 'disc', fontSize: '0.75rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: 4 }}>
                       {col.expectations.projects.map((pr, i) => <li key={i}>{pr}</li>)}
                     </ul>
                   </div>
@@ -1792,23 +1793,23 @@ export default function App() {
 
               <div className="grid-2">
                 <div className="glass-card">
-                  <h3 className="mb-4">Placement Information</h3>
+                  <h3 style={{ marginBottom: 16 }}>Placement Information</h3>
                   <div className="grid-2">
                     <div>
-                      <span className="text-xs text-text-muted block">Placement Percentage</span>
-                      <span className="text-2xl font-bold text-white">{col.placementPct}%</span>
+                      <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block' }}>Placement Percentage</span>
+                      <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1e1b4b' }}>{col.placementPct}%</span>
                     </div>
                     <div>
-                      <span className="text-xs text-text-muted block">Average Annual Package</span>
-                      <span className="text-2xl font-bold text-white">₹7.5 LPA</span>
+                      <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block' }}>Average Annual Package</span>
+                      <span style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1e1b4b' }}>₹7.5 LPA</span>
                     </div>
                   </div>
                 </div>
                 <div className="glass-card">
-                  <h3 className="mb-4">Campus Facilities</h3>
-                  <div className="flex flex-wrap gap-2">
+                  <h3 style={{ marginBottom: 16 }}>Campus Facilities</h3>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {col.facilities.map((fac, i) => (
-                      <span key={i} className="p-2 bg-gray-900 bg-opacity-40 border border-gray-800 text-xs rounded-lg text-text-secondary">{fac}</span>
+                      <span key={i} style={{ padding: '6px 12px', background: '#f8fafc', border: '1px solid #e2e8f0', fontSize: '0.75rem', borderRadius: 8, color: '#64748b' }}>{fac}</span>
                     ))}
                   </div>
                 </div>
@@ -1820,24 +1821,25 @@ export default function App() {
         {/* COURSES VIEW */}
 
         {view === 'courses' && (
-          <div className="animated-fade-in">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
               <div>
-                <h2 className="mb-1">Explore Higher Education Courses</h2>
-                <p className="text-text-secondary text-sm">Discover undergraduate degree programs, eligibility, entrance exams, and salary expectations across streams.</p>
+                <h2 style={{ marginBottom: 4 }}>Explore Higher Education Courses</h2>
+                <p style={{ color: '#64748b', fontSize: '0.875rem' }}>Discover undergraduate degree programs, eligibility, entrance exams, and salary expectations across streams.</p>
               </div>
             </div>
 
             {/* Search and Stream Filter Controls */}
-            <div className="glass-card mb-8">
-              <div className="grid-2 gap-4">
+            <div className="glass-card" style={{ marginBottom: 32 }}>
+              <div className="grid-2" style={{ gap: 16 }}>
                 <div>
                   <label className="form-label">Search Courses</label>
-                  <div className="search-bar w-full">
-                    <Search className="search-icon" size={18} />
+                  <div style={{ position: 'relative' }}>
+                    <Search size={18} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                     <input 
                       type="text" 
-                      className="search-input" 
+                      className="form-input"
+                      style={{ paddingLeft: 40 }}
                       placeholder="Search degree, specialization, or skills..." 
                       value={courseSearch}
                       onChange={e => setCourseSearch(e.target.value)}
@@ -1846,11 +1848,12 @@ export default function App() {
                 </div>
                 <div>
                   <label className="form-label">Filter by Stream</label>
-                  <div className="flex flex-wrap gap-2">
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {['All', 'Engineering', 'Medical', 'Science', 'Commerce', 'Arts/Humanities'].map(str => (
                       <button
                         key={str}
-                        className={`btn text-xs px-3 py-2 ${courseStream === str ? 'btn-primary' : 'btn-outline'}`}
+                        className={`btn ${courseStream === str ? 'btn-primary' : 'btn-outline'}`}
+                        style={{ fontSize: '0.75rem', padding: '6px 12px' }}
                         onClick={() => setCourseStream(str)}
                       >
                         {str}
@@ -1862,7 +1865,7 @@ export default function App() {
             </div>
 
             {/* Courses List Grid */}
-            <div className="grid-2 gap-6">
+            <div className="grid-2" style={{ gap: 24 }}>
               {COURSES_CATALOG
                 .filter(c => {
                   const matchesSearch = c.title.toLowerCase().includes(courseSearch.toLowerCase()) || 
@@ -1872,57 +1875,58 @@ export default function App() {
                   return matchesSearch && matchesStream;
                 })
                 .map(course => (
-                  <div key={course.id} className="glass-card flex flex-col justify-between hover-lift">
+                  <div key={course.id} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <div className="flex justify-between items-start mb-3">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
                         <div>
-                          <span className="badge badge-primary text-xs mb-2 inline-block">{course.stream}</span>
-                          <h3 className="text-xl font-bold text-white m-0">{course.title}</h3>
+                          <span className="badge badge-primary" style={{ marginBottom: 8, display: 'inline-block' }}>{course.stream}</span>
+                          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1e1b4b', margin: 0 }}>{course.title}</h3>
                         </div>
-                        <span className="badge badge-secondary text-xs">{course.duration}</span>
+                        <span className="badge badge-secondary">{course.duration}</span>
                       </div>
-                      <p className="text-text-secondary text-sm mb-4">{course.description}</p>
+                      <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 16 }}>{course.description}</p>
                       
-                      <div className="grid-2 gap-3 mb-4 bg-gray-900 bg-opacity-40 p-3 rounded-lg border border-gray-800 text-xs">
+                      <div className="grid-2" style={{ gap: 12, marginBottom: 16, background: '#f8fafc', padding: 12, borderRadius: 10, border: '1px solid #e2e8f0', fontSize: '0.8rem' }}>
                         <div>
-                          <span className="text-text-muted block">Eligibility</span>
-                          <span className="font-semibold text-white">{course.eligibility}</span>
+                          <span style={{ color: '#94a3b8', display: 'block' }}>Eligibility</span>
+                          <span style={{ fontWeight: 700, color: '#1e1b4b' }}>{course.eligibility}</span>
                         </div>
                         <div>
-                          <span className="text-text-muted block">Expected Package</span>
-                          <span className="font-semibold text-accent-success">{course.avgSalary}</span>
+                          <span style={{ color: '#94a3b8', display: 'block' }}>Expected Package</span>
+                          <span style={{ fontWeight: 700, color: '#10b981' }}>{course.avgSalary}</span>
                         </div>
                       </div>
 
-                      <div className="mb-4">
-                        <span className="text-xs text-text-muted block mb-1">Required Entrance Exams:</span>
-                        <div className="flex flex-wrap gap-2">
+                      <div style={{ marginBottom: 16 }}>
+                        <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block', marginBottom: 4 }}>Required Entrance Exams:</span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                           {course.exams.map((ex, i) => (
-                            <span key={i} className="badge badge-warning text-xs">{ex}</span>
+                            <span key={i} className="badge badge-warning">{ex}</span>
                           ))}
                         </div>
                       </div>
 
                       <div>
-                        <span className="text-xs text-text-muted block mb-1">Key Focus Skills:</span>
-                        <div className="flex flex-wrap gap-1">
+                        <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block', marginBottom: 4 }}>Key Focus Skills:</span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                           {course.skills.map((sk, i) => (
-                            <span key={i} className="p-1 px-2 bg-gray-800 rounded text-xs text-text-secondary">{sk}</span>
+                            <span key={i} style={{ padding: '4px 8px', background: '#f1f5f9', borderRadius: 6, fontSize: '0.75rem', color: '#64748b' }}>{sk}</span>
                           ))}
                         </div>
                       </div>
                     </div>
 
-                    <div className="border-t border-gray-800 pt-4 mt-4 flex justify-between items-center text-xs">
-                      <span className="text-text-muted">Top Institutions: {course.topColleges.slice(0, 2).join(', ')}</span>
+                    <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: 16, marginTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem' }}>
+                      <span style={{ color: '#94a3b8' }}>Top Institutions: {course.topColleges.slice(0, 2).join(', ')}</span>
                       <button 
-                        className="btn btn-outline text-xs py-1 px-3"
+                        className="btn btn-outline"
+                        style={{ fontSize: '0.75rem', padding: '6px 12px' }}
                         onClick={() => {
                           setCollegeSearch(course.stream === 'Engineering' ? 'IIT' : course.stream === 'Medical' ? 'AIIMS' : '');
                           setView('colleges');
                         }}
                       >
-                        Explore Colleges <ArrowRight size={14} className="ml-1" />
+                        Explore Colleges <ArrowRight size={14} style={{ marginLeft: 4 }} />
                       </button>
                     </div>
                   </div>
@@ -1933,24 +1937,24 @@ export default function App() {
 
         {/* 10. ROADMAP VIEW */}
         {view === 'roadmap' && (
-          <div className="animated-fade-in">
-            <h2 className="mb-2">Your Personalized Pathway Roadmap</h2>
-            <p className="mb-8">A chronological guide outlining milestones required to achieve target placement goals.</p>
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>Your Personalized Pathway Roadmap</h2>
+            <p style={{ marginBottom: 32, color: '#64748b' }}>A chronological guide outlining milestones required to achieve target placement goals.</p>
 
             <div className="roadmap-timeline">
               {recs.roadmap.map((node, index) => (
                 <div key={index} className="roadmap-node">
                   <div className="glass-card">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-xs text-accent-primary font-bold uppercase tracking-wider">{node.phase}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                      <span style={{ fontSize: '0.75rem', color: '#6366f1', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{node.phase}</span>
                       {node.done ? (
                         <span className="badge badge-success">Completed</span>
                       ) : (
                         <span className="badge badge-primary">Target Milestones</span>
                       )}
                     </div>
-                    <h3 className="text-white text-lg mb-1">{node.title}</h3>
-                    <p className="text-text-secondary text-sm m-0">{node.desc}</p>
+                    <h3 style={{ color: '#1e1b4b', fontSize: '1.1rem', marginBottom: 4 }}>{node.title}</h3>
+                    <p style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}>{node.desc}</p>
                   </div>
                 </div>
               ))}
@@ -1960,24 +1964,24 @@ export default function App() {
 
         {/* 11. SCHOLARSHIPS */}
         {view === 'scholarships' && (
-          <div className="animated-fade-in">
-            <h2 className="mb-2">Scholarship Recommendations</h2>
-            <p className="mb-8">Financial support matches calculated using your marks ({profile.marks}%) and residency state ({profile.state}).</p>
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>Scholarship Recommendations</h2>
+            <p style={{ marginBottom: 32, color: '#64748b' }}>Financial support matches calculated using your marks ({profile.marks}%) and residency state ({profile.state}).</p>
 
             <div className="grid-2">
               {recs.scholarships.map((s, idx) => (
-                <div key={idx} className="glass-card flex flex-col justify-between">
+                <div key={idx} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <div className="flex justify-between items-start mb-4">
-                      <h3 className="text-white m-0 text-lg">{s.name}</h3>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
+                      <h3 style={{ color: '#1e1b4b', margin: 0, fontSize: '1.1rem' }}>{s.name}</h3>
                       <span className="badge badge-success">{s.type}</span>
                     </div>
-                    <p className="text-sm mb-2"><strong>Grant Amount:</strong> {s.amount}</p>
-                    <p className="text-sm"><strong>Eligibility:</strong> {s.eligibility}</p>
+                    <p style={{ fontSize: '0.875rem', marginBottom: 8 }}><strong>Grant Amount:</strong> {s.amount}</p>
+                    <p style={{ fontSize: '0.875rem' }}><strong>Eligibility:</strong> {s.eligibility}</p>
                   </div>
-                  <div className="border-t border-gray-800 pt-4 mt-4 flex justify-between items-center text-xs text-text-muted">
+                  <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: 16, marginTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#94a3b8' }}>
                     <span>Application Deadline:</span>
-                    <span className="font-bold text-accent-warning">{s.deadline}</span>
+                    <span style={{ fontWeight: 700, color: '#f59e0b' }}>{s.deadline}</span>
                   </div>
                 </div>
               ))}
@@ -1987,34 +1991,34 @@ export default function App() {
 
         {/* 12. SKILL RECOMMENDATION */}
         {view === 'skills' && (
-          <div className="animated-fade-in">
-            <h2 className="mb-2">Skills & Certifications Engine</h2>
-            <p className="mb-8">Build an outstanding profile with these pathway recommendations.</p>
+          <div className="animated-fade-in" style={{ padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>Skills &amp; Certifications Engine</h2>
+            <p style={{ marginBottom: 32, color: '#64748b' }}>Build an outstanding profile with these pathway recommendations.</p>
 
-            <div className="grid-3 mb-8">
+            <div className="grid-3" style={{ marginBottom: 32 }}>
               <div className="glass-card">
-                <h3 className="mb-4 text-accent-primary text-sm uppercase">Recommended Skills</h3>
-                <div className="flex flex-col gap-2">
+                <h3 style={{ marginBottom: 16, color: '#6366f1', fontSize: '0.8rem', textTransform: 'uppercase' }}>Recommended Skills</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {recs.skills.map((s, i) => (
-                    <div key={i} className="p-3 bg-gray-900 bg-opacity-40 border border-gray-800 rounded-lg text-sm font-semibold text-white">{s}</div>
+                    <div key={i} style={{ padding: 12, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.875rem', fontWeight: 600, color: '#1e1b4b' }}>{s}</div>
                   ))}
                 </div>
               </div>
 
               <div className="glass-card">
-                <h3 className="mb-4 text-accent-secondary text-sm uppercase">Recommended Certifications</h3>
-                <div className="flex flex-col gap-2">
+                <h3 style={{ marginBottom: 16, color: '#8b5cf6', fontSize: '0.8rem', textTransform: 'uppercase' }}>Recommended Certifications</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {recs.certifications.map((c, i) => (
-                    <div key={i} className="p-3 bg-gray-900 bg-opacity-40 border border-gray-800 rounded-lg text-sm font-semibold text-white">{c}</div>
+                    <div key={i} style={{ padding: 12, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.875rem', fontWeight: 600, color: '#1e1b4b' }}>{c}</div>
                   ))}
                 </div>
               </div>
 
               <div className="glass-card">
-                <h3 className="mb-4 text-accent-success text-sm uppercase">Suggested Hands-on Projects</h3>
-                <div className="flex flex-col gap-2">
+                <h3 style={{ marginBottom: 16, color: '#10b981', fontSize: '0.8rem', textTransform: 'uppercase' }}>Suggested Hands-on Projects</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {recs.projects.map((p, i) => (
-                    <div key={i} className="p-3 bg-gray-900 bg-opacity-40 border border-gray-800 rounded-lg text-sm text-text-secondary">{p}</div>
+                    <div key={i} style={{ padding: 12, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.875rem', color: '#64748b' }}>{p}</div>
                   ))}
                 </div>
               </div>
@@ -2024,9 +2028,9 @@ export default function App() {
 
         {/* 13. AI CHAT ASSISTANT */}
         {view === 'chat' && (
-          <div className="animated-fade-in max-w-4xl mx-auto">
-            <h2 className="mb-2">AI Chat Assistant</h2>
-            <p className="mb-6">Ask immediate questions about eligibility, counseling pathways, or stream advice.</p>
+          <div className="animated-fade-in" style={{ maxWidth: 900, margin: '0 auto', padding: '28px 32px' }}>
+            <h2 style={{ marginBottom: 8 }}>AI Chat Assistant</h2>
+            <p style={{ marginBottom: 24, color: '#64748b' }}>Ask immediate questions about eligibility, counseling pathways, or stream advice.</p>
 
             <div className="chat-container">
               <div className="chat-messages">
@@ -2036,8 +2040,8 @@ export default function App() {
                   </div>
                 ))}
                 {isChatLoading && (
-                  <div className="chat-message ai flex items-center gap-2">
-                    <Loader2 size={16} className="animate-spin" /> Counselor is typing...
+                  <div className="chat-message ai" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} /> Counselor is typing...
                   </div>
                 )}
               </div>
@@ -2046,7 +2050,8 @@ export default function App() {
                 <input 
                   id="chat-text-input"
                   type="text" 
-                  className="form-input flex-grow m-0" 
+                  className="form-input"
+                  style={{ flex: 1, margin: 0 }}
                   placeholder="Ask a question e.g. Which engineering branch suits me?" 
                   value={chatInput}
                   onChange={e => setChatInput(e.target.value)}
@@ -2054,7 +2059,8 @@ export default function App() {
                 <button 
                   id="chat-send-btn"
                   type="submit" 
-                  className="btn btn-primary p-3 rounded-xl"
+                  className="btn btn-primary"
+                  style={{ padding: 12, borderRadius: 12 }}
                 >
                   <Send size={18} />
                 </button>

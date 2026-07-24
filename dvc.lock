@@ -1,0 +1,83 @@
+schema: '2.0'
+stages:
+  collect:
+    cmd: .venv\Scripts\python.exe mlops/pipelines/collect_data.py
+    deps:
+    - path: mlops/pipelines/collect_data.py
+      hash: md5
+      md5: a11c724d24a072eec10527f2485b3b44
+      size: 4197
+    - path: params.yaml
+      hash: md5
+      md5: 6e92d808601963f563d04082218daa08
+      size: 388
+    params:
+      params.yaml:
+        collect.num_samples: 1200
+        collect.random_state: 42
+    outs:
+    - path: data/raw/student_profiles.csv
+      hash: md5
+      md5: 6095f14859c8b526ffe7bfd011cc3cda
+      size: 253489
+  preprocess:
+    cmd: .venv\Scripts\python.exe mlops/pipelines/preprocess.py
+    deps:
+    - path: data/raw/student_profiles.csv
+      hash: md5
+      md5: 6095f14859c8b526ffe7bfd011cc3cda
+      size: 253489
+    - path: mlops/pipelines/preprocess.py
+      hash: md5
+      md5: 43424fd99b2db6e0b6e3ead02e3203f3
+      size: 2045
+    - path: params.yaml
+      hash: md5
+      md5: 6e92d808601963f563d04082218daa08
+      size: 388
+    params:
+      params.yaml:
+        preprocess.random_state: 42
+        preprocess.test_size: 0.2
+    outs:
+    - path: data/processed/test_profiles.csv
+      hash: md5
+      md5: b1ce728efd4c0b0d000642460c7b2b79
+      size: 50797
+    - path: data/processed/train_profiles.csv
+      hash: md5
+      md5: 4621d3a2700592ccd91cc615080c5925
+      size: 202786
+  train:
+    cmd: .venv\Scripts\python.exe mlops/pipelines/train.py
+    deps:
+    - path: data/processed/test_profiles.csv
+      hash: md5
+      md5: b1ce728efd4c0b0d000642460c7b2b79
+      size: 50797
+    - path: data/processed/train_profiles.csv
+      hash: md5
+      md5: 4621d3a2700592ccd91cc615080c5925
+      size: 202786
+    - path: mlops/pipelines/train.py
+      hash: md5
+      md5: 087a3f194c9f405cb0e60478c4f78723
+      size: 6828
+    - path: params.yaml
+      hash: md5
+      md5: 6e92d808601963f563d04082218daa08
+      size: 388
+    params:
+      params.yaml:
+        train.ngram_max: 2
+        train.ngram_min: 1
+        train.tfidf_max_features: 400
+    outs:
+    - path: backend/model.joblib
+      hash: md5
+      md5: 84d322aaaa544405a4a6ec6b95a46a5c
+      size: 285945
+    - path: models/model.joblib
+      hash: md5
+      md5: 84d322aaaa544405a4a6ec6b95a46a5c
+      size: 285945
